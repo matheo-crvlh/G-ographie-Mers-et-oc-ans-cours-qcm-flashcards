@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Révisions – Mers et océans au cœur de la mondialisation</title>
+<style>
+:root{--navy:#0b2a4a;--sea:#0e5a85;--teal:#12a0b0;--foam:#eaf4f8;--card:#fff;--ink:#17293a;--mut:#5b7183;--line:#cfe0ea;
+--rose:#de368e;--jaune:#f1c232;--bleu:#1c1cc8;--vert:#6aa84f;--violet:#a53ce3;--ok:#1b8a4b;--ko:#c62d3f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--foam);color:var(--ink);line-height:1.55;font-size:16px}
+header#top{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,var(--navy),var(--sea) 60%,var(--teal));color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.hwrap{max-width:1100px;margin:0 auto;padding:8px 14px 10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{font-size:26px}
+h1{font-size:1.05rem;margin:0;line-height:1.2}
+.brand small{opacity:.8;font-size:.75rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.st{background:rgba(255,255,255,.14);border-radius:10px;padding:5px 8px;text-align:center;border:0;color:#fff;font:inherit;cursor:default}
+.st b{display:block;font-size:1.05rem}
+.st span{font-size:.68rem;opacity:.9;display:block;line-height:1.15}
+button.st{cursor:pointer}
+button.st:hover{background:rgba(255,255,255,.28)}
+.st.warn b{color:#ffd166}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:8px;overflow:hidden}
+#barFill{height:100%;width:0;background:repeating-linear-gradient(115deg,#7ee0e8 0 10px,#4cc9d6 10px 20px);border-radius:6px;transition:width .5s}
+nav.tabs{max-width:1100px;margin:12px auto 0;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{flex:1;min-width:110px;padding:11px 14px;border:2px solid var(--sea);background:#fff;color:var(--sea);font-weight:700;border-radius:12px;cursor:pointer;font-size:1rem}
+nav.tabs button.on{background:var(--sea);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:12px 14px 60px}
+.tab{display:none}.tab.on{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 4px rgba(11,42,74,.06)}
+.sub{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sub button,.chip,.btn{border:1.5px solid var(--sea);background:#fff;color:var(--sea);border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:600;font-size:.9rem;font-family:inherit}
+.sub button.on,.chip.on{background:var(--sea);color:#fff}
+.btn{border-radius:10px;padding:9px 16px}
+.btn.pri{background:var(--sea);color:#fff}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--ko);border-color:var(--ko);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--mut)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.lab{font-size:.8rem;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+input[type=search],select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:#fff;color:var(--ink)}
+input[type=search]{flex:1;min-width:170px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.stars{font-weight:700;letter-spacing:1px;font-size:.95rem}
+.s3{color:#d4380d}.s2{color:#d48806}.s1{color:#5b7a8c}
+.ptag{font-size:.72rem;background:#dbeef6;color:var(--sea);padding:2px 8px;border-radius:999px;font-weight:700}
+h3.gh{margin:18px 0 6px;color:var(--navy);border-bottom:3px solid var(--teal);padding-bottom:3px}
+h3.gh small{font-weight:500;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:12px;padding:10px 12px}
+.card .ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card h4{margin:6px 0 2px;color:var(--rose);font-size:1.02rem}
+.card p{margin:2px 0}
+.mast{margin-left:auto;border:1.5px solid var(--line);background:#fff;border-radius:8px;font-size:.75rem;padding:3px 8px;cursor:pointer;color:var(--mut);font-family:inherit}
+.mast.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.num{background:#fff;border:1px solid var(--line);border-left:5px solid var(--jaune);border-radius:12px;padding:10px 12px}
+.num .lbl{font-weight:600}
+.num .val{font-size:1.25rem;font-weight:800;color:#8a6500;background:rgba(241,194,50,.25);display:inline-block;padding:0 8px;border-radius:6px;margin-top:3px}
+.num .note{color:var(--mut);font-size:.88rem;margin-top:3px}
+.it{display:flex;gap:10px;padding:8px 10px;margin:6px 0;background:#fff;border:1px solid var(--line);border-radius:10px}
+.it .stars{flex:0 0 58px;font-size:.8rem}
+.it>div{flex:1}
+rs{color:var(--rose);font-weight:700}
+jn{background:rgba(241,194,50,.35);color:#6b4f00;font-weight:700;padding:0 3px;border-radius:3px}
+bl{color:var(--bleu);font-weight:700}
+vt{color:#4c8a3a;font-weight:700}
+vi{color:var(--violet);font-weight:600}
+body.hide .ans:not(.rev),body.hide .cours rs:not(.rev),body.hide .cours jn:not(.rev),body.hide .cours bl:not(.rev),body.hide .cours vt:not(.rev),body.hide .cours vi:not(.rev){filter:blur(7px);cursor:pointer;user-select:none}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.lg{border-radius:12px;padding:10px 12px;border:2px solid;background:#fff}
+.sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:middle;margin-right:6px}
+.dist{border-left:5px solid var(--teal)}
+.dist h4{margin:0 0 4px;color:var(--navy)}
+.dist table{width:100%;border-collapse:collapse;font-size:.93rem}
+.dist td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:top}
+.dist td:first-child{font-weight:700;width:32%;color:var(--sea)}
+.go{border:0;background:none;color:var(--bleu);text-decoration:underline;cursor:pointer;font:inherit;font-size:.82rem;padding:0}
+.prio{display:inline-block;background:#ffe3e6;color:var(--ko);font-weight:700;font-size:.75rem;padding:2px 8px;border-radius:999px;margin-left:6px}
+.tip{background:#eefaf3;border-left:4px solid var(--ok);padding:6px 10px;margin-top:6px;border-radius:6px;font-size:.9rem}
+.teaser{background:#fff8e1;border:1px solid #f1d77b;border-radius:12px;padding:8px 12px;margin:10px 0}
+.seg{display:inline-flex;border:2px solid var(--sea);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--sea);padding:9px 15px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem}
+.seg button.on{background:var(--sea);color:#fff}
+.pbar{height:12px;background:#d8e8f0;border-radius:6px;overflow:hidden;margin:6px 0}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--sea));width:0;transition:width .4s}
+.qq{font-size:1.12rem;font-weight:700;margin:8px 0 12px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 13px;border:2px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;font:inherit;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#f2fbfc}
+.opt.right{border-color:var(--ok);background:#e6f6ec}
+.opt.wrong{border-color:var(--ko);background:#fdeaed}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;border:2px solid}
+.fb.ok{border-color:var(--ok);background:#effaf3}
+.fb.ko{border-color:var(--ko);background:#fff3f4}
+.fb h4{margin:0 0 6px}
+.fb ul{margin:4px 0;padding-left:20px}
+.fb .why{margin:6px 0}
+.fb .rap{background:#fff;border-left:4px solid var(--sea);padding:6px 10px;border-radius:6px;margin:6px 0}
+.again{color:var(--ko);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.scorebig{font-size:2.4rem;font-weight:800;color:var(--sea)}
+.fwrap{perspective:1200px;margin:10px 0}
+.fcard{position:relative;display:grid;cursor:pointer;min-height:230px;transition:transform .55s;transform-style:preserve-3d}
+.fcard.flip{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:2px solid var(--line);background:#fff;box-shadow:0 4px 14px rgba(11,42,74,.12)}
+.face.front{background:linear-gradient(160deg,#fff,#e8f6fa)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,#fff7dc);border-color:#f1d77b}
+.face .tt{font-size:.75rem;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.face .tx{font-size:1.2rem;font-weight:700}
+.face.back .tx{font-size:1.02rem;font-weight:500;text-align:left}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px}
+.badge.k{background:#e6f6ec;color:var(--ok)}.badge.r{background:#ffe3e6;color:var(--ko)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px 10px 40px}
+@media(max-width:640px){
+ h1{font-size:.92rem}.stats{gap:5px}.st b{font-size:.92rem}.st span{font-size:.6rem}
+ nav.tabs button{min-width:0;padding:9px 6px;font-size:.9rem}
+ .grid{grid-template-columns:1fr}.it{flex-direction:column;gap:2px}.it .stars{flex:none}
+ .dist td:first-child{width:38%}.face .tx{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<header id="top"><div class="hwrap">
+ <div class="brand"><span class="logo">⚓</span><div><h1>Mers et océans au cœur de la mondialisation</h1><small>Géographie · Thème 1 · Révisions interactives</small></div></div>
+ <div class="stats">
+  <div class="st"><b id="sGlobal">0 %</b><span>Avancée globale</span></div>
+  <div class="st"><b id="sCards">0/0</b><span>Notions / cartes maîtrisées</span></div>
+  <div class="st"><b id="sQ">0/0</b><span>Questions réussies</span></div>
+  <button class="st warn" id="sErr" title="Refaire les erreurs en attente"><b id="sErrN">0</b><span>Erreurs à re-tester</span></button>
+ </div>
+ <div class="bar"><div id="barFill"></div></div>
+</div></header>
+
+<nav class="tabs">
+ <button data-tab="cours" class="on">📘 Cours</button>
+ <button data-tab="qcm">❓ QCM</button>
+ <button data-tab="flash">🃏 Flashcards</button>
+</nav>
+
+<main>
+<!-- ============ COURS ============ -->
+<section id="tab-cours" class="tab on">
+ <div class="panel">
+  <div class="sub" id="subTabs">
+   <button data-sub="defs" class="on">Définitions</button>
+   <button data-sub="nums">Chiffres clés</button>
+   <button data-sub="cours">Cours global</button>
+   <button data-sub="color">Code couleur</button>
+   <button data-sub="dist">Idées &amp; distinctions</button>
+  </div>
+  <div class="row"><span class="lab">Partie</span>
+   <select id="partSel">
+    <option value="all">Tout le thème</option><option value="intro">Intro &amp; I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V. France</option>
+   </select>
+   <span class="lab">Étoiles</span>
+   <button class="chip on" data-st="3">★★★</button><button class="chip on" data-st="2">★★</button><button class="chip on" data-st="1">★</button>
+  </div>
+  <div class="row">
+   <input type="search" id="search" placeholder="🔍 Rechercher (ex : hinterland, 200 milles, Suez…)">
+   <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="hideAns"> Masquer les réponses <small style="color:var(--mut)">(clic pour révéler)</small></label>
+  </div>
+  <div style="font-size:.82rem;color:var(--mut)"><b class="s3">★★★</b> indispensable / cœur de cours · <b class="s2">★★</b> important · <b class="s1">★</b> précision, exemple, pour aller plus loin</div>
+ </div>
+ <div id="teaser"></div>
+ <div id="coursBody"></div>
+</section>
+
+<!-- ============ QCM ============ -->
+<section id="tab-qcm" class="tab">
+ <div class="panel">
+  <div class="row"><span class="lab">Mode</span>
+   <div class="seg" id="modeSeg"><button data-m="choice">Choix unique</button><button data-m="write">Réponse écrite</button></div>
+  </div>
+  <div class="row"><span class="lab">Partie</span>
+   <select id="qPart"><option value="all">Tout le thème</option><option value="intro">Intro &amp; I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V. France</option></select>
+   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="qErr"> Erreurs en attente uniquement</label>
+   <button class="btn pri" id="qStart">▶ Lancer / relancer le quiz</button>
+  </div>
+  <small style="color:var(--mut)">Le mode peut être changé à tout moment. Les questions sont mélangées ; toute erreur est automatiquement replacée plus loin dans la file jusqu'à être réussie.</small>
+ </div>
+ <div class="panel" id="qBox"></div>
+</section>
+
+<!-- ============ FLASHCARDS ============ -->
+<section id="tab-flash" class="tab">
+ <div class="panel">
+  <div class="row">
+   <span class="lab">Type</span>
+   <select id="fType"><option value="all">Tous</option><option value="def">Définitions</option><option value="chiffre">Chiffres clés</option><option value="exemple">Exemples géographiques</option><option value="date">Dates / événements</option><option value="enjeu">Enjeux / notions</option></select>
+   <span class="lab">Partie</span>
+   <select id="fPart"><option value="all">Tout le thème</option><option value="intro">Intro &amp; I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V. France</option></select>
+   <span class="lab">Statut</span>
+   <select id="fStatus"><option value="all">Toutes</option><option value="todo">Pas encore maîtrisées</option><option value="review">À revoir</option><option value="new">Non vues</option></select>
+   <span class="lab">Étoiles</span>
+   <select id="fStars"><option value="1">Toutes</option><option value="2">★★ et plus</option><option value="3">★★★ seulement</option></select>
+  </div>
+  <div class="row"><button class="btn" id="fShuf">🔀 Mélanger</button><button class="btn ghost" id="fReset">↺ Réinitialiser les cartes</button></div>
+ </div>
+ <div id="fBox"></div>
+</section>
+</main>
+<footer>Révisions basées exclusivement sur les documents du cours (Mme Albecker, notes de classe et cours complet V3). Progression sauvegardée dans ce navigateur. <br><button class="go" id="resetAll">Tout réinitialiser</button></footer>
+
+<script>
+"use strict";
+/* ================= UTILITAIRES ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/[’']/g," ").replace(/(\d)[\s\u00a0\u202f]+(?=\d{3}(?!\d))/g,"$1").replace(/(\d),(\d)/g,"$1.$2").replace(/[^a-z0-9.\/]+/g," ").trim();
+const strip=h=>h.replace(/<[^>]+>/g," ");
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const PARTS={intro:"Intro & I",II:"II",III:"III",IV:"IV",V:"V. France"};
+const PFULL={intro:"Introduction & I. Maritimisation des économies et processus de mondialisation",II:"II. Des espaces maritimes intégrés de manière inégale : un processus sélectif",III:"III. Enjeux géostratégiques et rivalités de puissance",IV:"IV. Les enjeux environnementaux dans les espaces maritimes",V:"V. La France, puissance maritime ?"};
+const stars=n=>"★".repeat(n)+"☆".repeat(3-n);
+function hit(inp,kw){const k=norm(kw);if(!k)return false;return new RegExp("(?<![0-9.])"+k.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&")+"(?![0-9])").test(inp)}
+
+/* ================= ÉTAT ================= */
+const KEY="mersOceansRevision_v1";
+const dflt=()=>({known:{},review:{},q:{},pf:{part:"all",stars:[1,2,3],hide:false,qmode:"choice",qpart:"all"}});
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object"){const d=dflt();return{known:s.known||{},review:s.review||{},q:s.q||{},pf:Object.assign(d.pf,s.pf||{})}}}catch(e){}return dflt()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ================= DONNÉES : DÉFINITIONS [partie, étoiles, terme, définition] ================= */
+const DEFS=[
+["intro",3,`Maritimisation`,`Augmentation de l'utilisation des mers et des océans pour les échanges et les activités économiques (dépendance croissante des économies envers les voies maritimes).`],
+["intro",3,`Littoralisation`,`Concentration des populations et des activités économiques sur les côtes (les littoraux).`],
+["intro",3,`Conteneurisation`,`Utilisation de conteneurs (boîtes métalliques de taille standardisée) transportés par porte-conteneurs : chargement/déchargement rapide par grues, transbordement sur camion, train ou barge fluviale, marchandises protégées, économies d'échelle.`],
+["intro",3,`Mondialisation`,`Intensification des échanges et des relations entre les différentes parties du monde.`],
+["intro",2,`Mers et océans (espaces maritimes)`,`Espaces couvrant 71 % de la surface terrestre : réservoirs de ressources, routes commerciales majeures, lieux de tourisme, mais aussi de rivalités entre États, d'inégalités et de menaces écologiques.`],
+["intro",3,`Offshore`,`Extraction de pétrole et de gaz en mer, grâce aux progrès du forage sous-marin (puits foré sous le fond marin).`],
+["intro",3,`Ressources halieutiques`,`Ressources vivantes aquatiques : poissons, crustacés, coquillages.`],
+["intro",2,`Pêche locale (artisanale)`,`Pêche côtière avec navires de petite ou moyenne taille, peu mécanisée, pour nourrir la population locale et approvisionner les marchés locaux.`],
+["intro",2,`Pêche industrielle`,`Pêche avec de puissants navires hauturiers et des équipements sophistiqués : poissons capturés, transformés et exportés sur de longues distances (grands espaces, petite échelle d'acteurs).`],
+["intro",2,`Énergies marines renouvelables (EMR)`,`Énergies propres issues du vent, des vagues, des courants et des marées : éolien offshore, énergie marémotrice.`],
+["intro",1,`Énergie marémotrice`,`Énergie produite à partir des marées ; la plus ancienne centrale est celle de la Rance (près de Saint-Malo, années 1960) ; les barrages peuvent détruire des écosystèmes côtiers.`],
+["intro",2,`Tourisme balnéaire`,`Tourisme de masse sur les plages : multiplication d'hôtels et complexes à bas prix et forte densité, commerces et divertissements ; bétonisation des côtes.`],
+["intro",2,`Écotourisme`,`Alternative durable : activité à faible impact, valorisant les communautés locales et la conservation des ressources naturelles ; en essor mais encore marginal.`],
+["intro",2,`Flux matériels / flux immatériels`,`Matériels : marchandises transportées par bateau. Immatériels : flux financiers (entre pays, entreprises, particuliers) et flux de communication, transitant par les câbles sous-marins.`],
+["intro",3,`Plateforme multimodale`,`Lieu où plusieurs modes de transport se rejoignent (navire, camion, train, barge fluviale, pipeline) ; rendue possible par les dimensions standardisées des conteneurs.`],
+["intro",3,`Économies d'échelle`,`Plus on transporte de volume en une fois, moins chaque produit coûte cher à acheminer.`],
+["intro",3,`Triade élargie`,`Amérique du Nord, Europe occidentale et Asie de l'Est : pôles qui concentrent richesse, production, pouvoir de décision et flux mondiaux.`],
+["intro",2,`Câble sous-marin`,`Câble (aujourd'hui en fibre optique) posé sur les fonds marins entre des stations terrestres pour transporter des signaux de télécommunication ; premiers câbles télégraphiques dans les années 1850.`],
+["intro",3,`Paradoxe de la mondialisation`,`Biens, capitaux et informations circulent librement, mais les États durcissent les barrières à la circulation des personnes (mur États-Unis/Mexique, barrière en mer Égée).`],
+["intro",2,`Frontex`,`Agence européenne dont les prérogatives et effectifs sont renforcés pour encadrer l'accès aux frontières extérieures de l'UE (militarisation et surveillance des frontières maritimes).`],
+["intro",1,`SIVE`,`Système intégré de vigilance externe : dispositif technologique qui patrouille les côtes méditerranéennes (radars en Espagne).`],
+["intro",2,`Externalisation des frontières`,`L'UE délègue la surveillance à des pays tiers en amont des routes migratoires (Libye, Tunisie, Maroc), via des partenariats financiers et politiques ; projet de « hubs » de retour hors UE.`],
+["intro",1,`Espace Schengen`,`Espace où les contrôles aux frontières intérieures sont supprimés, perçu comme un « eldorado » par les migrants.`],
+["II",3,`Interface`,`Zone de contact et d'échanges entre différents espaces (ici entre terre et mer).`],
+["II",3,`Façade maritime`,`Ensemble de grands ports alignés sur un littoral très actif ; interface majeure de la mondialisation (ports, infrastructures de transport, activités économiques).`],
+["II",3,`Arrière-pays (hinterland)`,`Territoire intérieur desservi par un port et avec lequel il entretient des relations économiques (régions qui produisent ou consomment les marchandises transitant par le port).`],
+["II",3,`Avant-pays (foreland)`,`Espaces maritimes et territoires étrangers avec lesquels un port échange.`],
+["II",2,`Hiérarchie portuaire`,`Tous les ports n'ont pas la même importance dans les échanges mondiaux : grands ports de façade, ports secondaires ou spécialisés (Melbourne, Dubaï, Santos).`],
+["II",2,`Pays-ateliers`,`Pays qui suivent le modèle chinois avec des activités industrielles tournées vers l'exportation : Vietnam, Thaïlande.`],
+["II",2,`« Passagers clandestins » de la mondialisation`,`Territoires qui profitent de la mondialisation maritime sans être de grandes puissances (« manger les miettes ») : pavillons de complaisance, paradis fiscaux, zones franches, hubs.`],
+["II",3,`Pavillon de complaisance`,`Immatriculation d'un navire dans un pays différent de celui de ses véritables propriétaires : réglementation moins contraignante, taxes faibles, coûts réduits (au détriment de la nature et des travailleurs). Pays : Panama, Libéria, îles Marshall.`],
+["II",2,`Paradis fiscal`,`Territoire proposant une fiscalité très faible et des conditions avantageuses aux entreprises et activités financières (îles des Caraïbes, Bermudes) ; risque d'anonymat financier et de blanchiment.`],
+["II",3,`Zone économique spéciale / zone franche`,`Espace aménagé pour attirer entreprises et investissements étrangers : fiscalité faible ou nulle, droits de douane réduits ou supprimés, rapatriement libre des bénéfices, financement avantageux (ex : zone franche de Colón, Panama).`],
+["II",2,`Hub (plateforme de transbordement)`,`Grande plateforme portuaire où les grands porte-conteneurs déposent leurs cargaisons, redistribuées vers d'autres ports par de plus petits navires ; réduit les coûts de transport (ex : Malte).`],
+["II",2,`Piraterie`,`Attaques et vols commis contre des navires en mer (enlèvements d'équipages) ; freine les échanges et décourage les investissements (golfe de Guinée, mer d'Arabie).`],
+["II",2,`Pays enclavé`,`Pays sans aucun accès direct à la mer, dépendant des voisins pour accéder aux ports et aux routes commerciales.`],
+["II",1,`PMA (pays les moins avancés)`,`Pays qui restent à l'écart des grands échanges internationaux.`],
+["III",3,`Détroit`,`Passage maritime naturel et relativement étroit reliant deux espaces maritimes.`],
+["III",3,`Canal`,`Passage artificiel construit par l'homme pour faciliter la navigation.`],
+["III",3,`Point d'étranglement (chokepoint)`,`Détroit ou canal qui concentre une grande partie du trafic maritime mondial sur un espace limité ; peu nombreux, difficiles à remplacer, donc vulnérables.`],
+["III",3,`Convention de Montego Bay (CNUDM)`,`Convention des Nations unies sur le droit de la mer, signée en 1982 : règles internationales de délimitation et d'exploitation des espaces maritimes.`],
+["III",3,`Zone économique exclusive (ZEE)`,`Espace s'étendant jusqu'à 200 milles marins des côtes : l'État côtier a des droits exclusifs d'exploration et d'exploitation des ressources naturelles ; les autres États conservent la liberté de navigation.`],
+["III",3,`Haute mer`,`Environ 65 % des mers et océans ; n'appartient à aucun État, ouverte à la liberté de navigation et, sous conditions, à l'exploitation des ressources.`],
+["III",3,`Plateau continental`,`Prolongement sous-marin du territoire terrestre d'un État : droits sur les ressources des fonds marins et du sous-sol, mais pas sur les ressources halieutiques de la colonne d'eau ; extension possible au-delà de 200 milles.`],
+["III",3,`Liberté des mers`,`Principe de liberté de navigation dans les espaces maritimes, notamment en haute mer ; fortement défendu par les États-Unis.`],
+["III",2,`Diplomatie de la canonnière`,`Un État déploie des navires de guerre près d'un autre territoire pour impressionner ou faire pression sur ses dirigeants.`],
+["III",2,`Nouvelles routes de la soie`,`Stratégie chinoise de financement et construction de ports, pipelines et infrastructures dans le monde (Pakistan, Djibouti) ; risque d'endettement et de dépendance des pays bénéficiaires.`],
+["III",2,`Conflit hybride`,`Conflit où plusieurs formes de menaces et de moyens d'action sont utilisés en même temps (États, groupes armés, terroristes, acteurs privés, drones, sabotages).`],
+["III",2,`Flotte fantôme`,`Navires qui dissimulent leurs activités, leur propriétaire ou leur itinéraire, pour transporter pétrole ou gaz en contournant les sanctions ; risques pour la sécurité et l'environnement.`],
+["III",2,`Poldérisation`,`Transformation de récifs en îles artificielles (militarisées) pour affirmer une présence territoriale et étendre la ZEE (Chine, mer de Chine méridionale, ex : Fiery Cross).`],
+["III",1,`Ligne des neuf traits`,`Tracé par lequel la Chine revendique près de 90 % de la mer de Chine méridionale (depuis 1947), au détriment des ZEE des pays voisins.`],
+["III",1,`Houthis`,`Mouvement politico-militaire yéménite contrôlant une partie du Yémen (dont Sanaa) ; attaque les navires en mer Rouge et à Bab el-Mandeb avec drones et missiles.`],
+["IV",3,`Acidification des océans`,`Augmentation de l'acidité des océans due à l'absorption du CO₂ ; perturbe les organismes à squelette ou coquille calcaire (coraux).`],
+["IV",2,`Surexploitation (surpêche)`,`Poissons pêchés plus vite qu'ils ne peuvent se reproduire : diminution des stocks, menace sur la biodiversité et les activités de pêche.`],
+["IV",2,`Marée noire`,`Pollution maritime par le pétrole (accident de navire, naufrage, incident sur installation pétrolière) : graves conséquences sur écosystèmes, littoraux, pêche et tourisme.`],
+["IV",1,`Élévation du niveau de la mer`,`Causée par la fonte des glaciers continentaux et la dilatation de l'eau réchauffée ; menace les populations littorales.`],
+["V",3,`Puissance maritime`,`Maîtrise de la mer et capacité à faire prévaloir ses vues sur les mers et océans : flottes militaire et de commerce, importance de la mer dans l'économie, capacité à protéger ses ressources maritimes.`],
+["V",2,`Aires marines protégées (AMP)`,`Périmètres de protection marins (réserves, parcs nationaux, parcs naturels marins…) ; la France dépasse 30 % de sa ZEE en AMP.`],
+["V",2,`Protection intégrale / haute`,`Intégrale : interdit toutes les activités à impact négatif (pêche, extraction minière). Haute : autorise seulement certaines pêches (ligne, à pied, harpon en apnée). Ce sont les niveaux les plus efficaces.`],
+["V",2,`Extraplac`,`Programme d'extension raisonnée du plateau continental français au-delà de 200 milles (article 76 de la convention de Montego Bay).`],
+["V",1,`TAAF`,`Terres australes et antarctiques françaises : Kerguelen, Crozet, Saint-Paul et Amsterdam, îles Éparses, Terre Adélie ; ZEE immenses, 80 % des zones sous protection intégrale/haute.`],
+["V",1,`DROM-COM`,`Territoires d'outre-mer français (départements/régions et collectivités) :ils fournissent 96 % du domaine maritime français.`],
+["V",2,`SNLE`,`Sous-marins nucléaires lanceurs d'engins (Le Triomphant, Le Téméraire, Le Vigilant, Le Terrible) : au moins un est toujours en patrouille, assurant la dissuasion nucléaire permanente.`]
+];
+
+/* ================= CHIFFRES [partie, étoiles, libellé, valeur, précision] ================= */
+const NUMS=[
+["intro",3,`Part de la surface terrestre couverte par mers et océans`,`71 %`,`361 millions de km²`],
+["intro",3,`Part de l'eau du globe stockée dans océans, mers et baies`,`96,5 %`,`≠ 71 % (surface)`],
+["intro",3,`Part de la production mondiale de pétrole et gaz venant de l'offshore`,`≈ 30 %`,`depuis les années 2000`],
+["intro",2,`Réserves sous les fonds marins`,`1/3 du gaz · 1/4 du pétrole`,``],
+["intro",2,`Plus grand gisement offshore au monde`,`Safaniya`,`golfe Persique (Arabie saoudite) : > 50 milliards de barils, dont 36 récupérables`],
+["intro",2,`Emplois pêche et aquaculture (2020)`,`58,5 millions`,``],
+["intro",3,`Part des protéines animales d'origine aquatique (2019)`,`≈ 17 %`,`et 7 % de l'ensemble des protéines`],
+["intro",2,`Plus grande zone de pêche mondiale`,`Pacifique Nord-Ouest`,`mer de Béring → mer de Chine orientale ; 22 Mt/an`],
+["intro",3,`Part de la Chine dans la production mondiale de poissons et fruits de mer`,`35 %`,``],
+["intro",1,`Captures 2018`,`179 Mt`,`88 % consommation humaine directe, 12 % usages non alimentaires (farine de poisson)`],
+["intro",1,`Éolien offshore`,`< 1 % de l'électricité mondiale`,`8 % de l'énergie éolienne de l'UE (2020) ; une quarantaine de projets`],
+["intro",1,`Énergie du vent, des vagues et des courants`,`≈ 300 fois la consommation humaine`,``],
+["intro",3,`Part du tourisme côtier et maritime dans le tourisme mondial`,`≥ 50 %`,``],
+["intro",2,`Tourisme balnéaire en France`,`1/3 de l'activité touristique`,`5 % de l'emploi des régions côtières`],
+["intro",3,`Croisiéristes (record 2025)`,`37,2 millions`,`+ 7,7 % vs 2024 ; croissance annuelle de 5,9 % entre 1990 et 2024`],
+["intro",2,`Destinations de croisière 2025`,`Caraïbes 44 % · Méditerranée 15 % · Europe continentale 13 %`,`Alaska 6e (1,7 M passagers) ; l'Amérique du Nord fournit ≈ 3 croisiéristes sur 5 (> 22 M)`],
+["intro",2,`Pollution des croisières`,`1 grand navire = CO₂ de 70 000 voitures`,``],
+["intro",2,`Commerce mondial en % du PIB mondial`,`52 % (2020)`,`contre 35 % en 1999`],
+["intro",2,`États réalisant 70 % des flux de marchandises`,`15`,``],
+["intro",3,`Part du commerce mondial par voie maritime`,`> 90 %`,`en volume`],
+["intro",1,`Navires en circulation`,`≈ 3 000 pétroliers · 15 000 méthaniers · 10 000 porte-conteneurs`,``],
+["intro",1,`Un conteneur de 20 pieds`,`≈ 300 caddies ou 1 million de crayons`,``],
+["intro",2,`Ordre des routes conteneurs est-ouest`,`1. Transpacifique · 2. Extrême-Orient–Europe · 3. Transatlantique`,``],
+["intro",2,`Avantage environnemental du porte-conteneurs`,`40× moins de CO₂ qu'un avion-cargo · 3× moins qu'un poids lourd`,`2,5× plus économe que le rail, 7× que la route`],
+["intro",3,`Part du trafic assurée par pavillons de complaisance`,`60 %`,``],
+["intro",3,`Part du trafic Internet international via câbles sous-marins`,`98 %`,``],
+["intro",2,`Longueur des câbles sous-marins (début 2020)`,`> 1,3 million de km`,`= 32 fois le tour de la Terre`],
+["intro",3,`Morts ou disparus en Méditerranée en 2025`,`2 108`,`> 34 000 depuis 2014 (OIM / ONU)`],
+["II",2,`Northern Range`,`> 30 ports sur ≈ 700 km`,`Le Havre → Hambourg ; ≈ 10 % des échanges mondiaux ; ≈ 1 milliard de tonnes/an`],
+["II",3,`Rang de Rotterdam`,`1er (2005) → 10e (2021)`,`concurrence des ports asiatiques`],
+["II",2,`Principales compagnies maritimes`,`Maersk · MSC · CMA CGM`,`(COSCO aussi dans le cours sur la France)`],
+["III",3,`Canal de Panama : eau douce du pays utilisée`,`66 %`,`vulnérable aux sécheresses`],
+["III",3,`Détroit d'Ormuz : baisse du trafic`,`≈ 95 %`,`à partir de mars 2026 (frappes sur l'Iran en février 2026)`],
+["III",3,`Blocage de l'Ever Given (Suez)`,`mars 2021 · 6 jours · 422 navires`,``],
+["III",3,`Trafic Bab el-Mandeb / Suez depuis novembre 2023`,`− 1/3`,`attaques des Houthis`],
+["III",3,`Étendue de la ZEE`,`200 milles marins`,`≈ 370 km`],
+["III",3,`Part de la haute mer`,`≈ 65 %`,`des mers et océans`],
+["III",2,`Flotte fantôme russe`,`≈ 600 navires`,``],
+["III",3,`Mer de Chine méridionale : commerce mondial`,`≈ 30 %`,`60 % des exportations d'Asie de l'Est ; moitié du tonnage maritime`],
+["III",2,`Mer de Chine méridionale : ressources`,`3,6 Md de barils · > 20 Mt de poissons/an`,`nourrit ≈ 500 millions de personnes`],
+["III",3,`Part revendiquée par la Chine`,`≈ 90 %`,`depuis 1947 (neuf traits) ; décision de La Haye en 2016 (Philippines)`],
+["III",2,`Mer de Chine méridionale : écologie`,`2,5 % de la surface océanique · 12 % des prises`,`stocks − 90 % depuis 2000 ; 17 000 navires chinois ; 50 % des récifs détruits`],
+["IV",3,`CO₂ humain absorbé par les océans`,`1/4`,``],
+["IV",3,`Personnes exposées aux inondations côtières`,`≈ 300 millions`,``],
+["IV",3,`Stocks de poissons surexploités`,`35 %`,``],
+["V",3,`Domaine maritime français`,`> 10,2 millions de km²`,`2e mondial après les États-Unis`],
+["V",2,`Répartition de la ZEE française`,`Polynésie 4 804 000 · TAAF 1 727 000 · Nouvelle-Calédonie 1 364 000 km²`,``],
+["V",3,`Part de l'outre-mer dans le domaine maritime`,`96 %`,``],
+["V",3,`ZEE française vs terres émergées`,`7 % des ZEE mondiales · 0,45 % des terres`,``],
+["V",1,`Population de La Réunion`,`860 000 habitants`,``],
+["V",3,`Extension du plateau continental (Extraplac)`,`730 000 km²`,`décrets 2015 : 579 000 ; 2021 : 58 000 (Réunion) + 93 000 (Saint-Paul et Amsterdam) ; ≈ 500 000 encore possibles`],
+["V",2,`Clipperton : ZEE contestée par le Mexique`,`435 331 km²`,`souveraineté reconnue par le Mexique depuis 1959`],
+["V",2,`Tromelin : ZEE`,`280 000 km²`,`banc de sable 1,5 × 0,7 km, contesté par Maurice`],
+["V",2,`PIB nominal de la France (FMI 2026)`,`7e rang mondial`,``],
+["V",3,`Part du commerce français par voie maritime`,`75 %`,`> 300 Mt/an dans les ports ; 99 % du pétrole importé`],
+["V",2,`Trafic pétrolier national`,`Marseille 40 % · Le Havre 30 % · Nantes-Saint-Nazaire 14 %`,`= 84 % du trafic`],
+["V",2,`Ports français`,`66 ports · 442 000 emplois · 11 Grands Ports`,`7 en métropole, 4 en outre-mer ; conteneurs = 15 % du trafic (50 % Le Havre, 25 % Marseille)`],
+["V",3,`Rang mondial du Havre`,`43e (2026)`,`6e de la Northern Range ; 3,1 M d'EVP en 2024`],
+["V",3,`CMA CGM`,`4e mondial`,`Maersk 1er, COSCO 2e, MSC 3e ; 200 lignes, 450 ports, 120 pays ; siège à Marseille`],
+["V",2,`Produits de la mer en France`,`730 000 t · ≈ 2,8 Md€`,`pêche 486 000 t · conchyliculture 205 000 t · pisciculture 39 000 t`],
+["V",3,`Brexit : eaux britanniques`,`30 % des captures françaises`,`50 % bretons, 75 % Hauts-de-France ; UE≈ 40 % ; quotas − 25 % (UK voulait − 80 %) ; négociation annuelle depuis juin 2026`],
+["V",3,`AMP dans la ZEE française`,`0,8 % (2009) → > 30 % (2020)`,``],
+["V",3,`Protection intégrale ou haute`,`< 1,7 % de la ZEE`,`TAAF = 80 % ; Méditerranée 60 % AMP/0,1 % ; Atlantique-Manche 40 %/< 0,01 % ; Mayotte 100 %/0,003 %`],
+["V",3,`Marine nationale`,`7e mondiale (rang 2) · 4 SNLE`,`− 20 % de bâtiments en 20 ans`],
+["V",2,`Porte-avions`,`Charles de Gaulle → PA-NG en 2038`,`seul porte-avions nucléaire hors États-Unis`]
+];
+
+/* ================= COURS GLOBAL [{p, h, items:[[étoiles, html]]}] ================= */
+const COURS=[
+{p:"intro",h:"Introduction — Des espaces au cœur de la mondialisation",items:[
+[3,`<rs>Problématique</rs> : en quoi les océans et les mers occupent-ils une place centrale dans le processus de mondialisation ?`],
+[3,`Les mers et océans couvrent <jn>71 % de la surface terrestre (361 millions de km²)</jn> et contiennent <jn>96,5 %</jn> de l'eau du globe. La <rs>mondialisation</rs> est l'intensification des échanges entre les parties du monde.`],
+[3,`<rs>Maritimisation</rs> : usage croissant des mers pour échanges et activités. <rs>Littoralisation</rs> : concentration des populations et activités sur les côtes.`],
+[2,`<vi>Espaces convoités : ressources, routes commerciales, tourisme… mais aussi rivalités entre États, inégalités et menaces écologiques.</vi>`]]},
+{p:"intro",h:"I. Maritimisation des économies et processus de mondialisation",items:[
+[3,`<b>A. Ressources naturelles lucratives — 1. Pétrole et gaz offshore.</b> L'<rs>offshore</rs> fournit <jn>≈ 30 %</jn> de la production mondiale (<jn>1/3 des réserves de gaz, 1/4 de pétrole</jn> sous les fonds marins) grâce au progrès des techniques de forage. Zones : <vt>golfe Persique (Safaniya, Arabie saoudite), golfe du Mexique, bassin de Santos (Brésil), mer du Nord, golfe de Guinée</vt>.`],
+[2,`Les plus grands gisements offshore sont dans le <vt>golfe Persique</vt> (Arabie saoudite, Émirats arabes unis) ; <vt>Safaniya</vt> : <jn>> 50 Md de barils (36 récupérables)</jn>. <vi>Les principaux gisements découverts récemment sont en mer : importance croissante de l'espace maritime.</vi>`],
+[3,`<b>2. La pêche.</b> Les <rs>ressources halieutiques</rs> font travailler <jn>58,5 millions</jn> de personnes et fournissent <jn>17 %</jn> des protéines animales (7 % des protéines). <vi>Inégalités</vi> entre <rs>pêche locale</rs> (petits navires, marchés locaux) et <rs>pêche industrielle</rs> (navires hauturiers, transformation, export lointain).`],
+[2,`Grandes zones de pêche : <vt>Pacifique Nord-Ouest (mer de Béring → mer de Chine orientale, 1re zone, 22 Mt/an), Atlantique Nord-Est, Pacifique Sud-Est (Panama → cap Horn), océan Indien</vt>. Puissances : <vt>Chine (35 % de la production mondiale), Indonésie, Inde, États-Unis, Russie, Pérou, Vietnam</vt>.`],
+[1,`<jn>2018 : 179 Mt capturées, 88 % pour la consommation humaine directe</jn>, 12 % pour des usages non alimentaires (farine de poisson).`],
+[2,`<b>3. Énergies renouvelables.</b> Les <rs>EMR</rs> exploitent vent, vagues, courants, marées. <vt>Éolien offshore : Royaume-Uni, Allemagne, Danemark, Pays-Bas, Suède</vt> ; <jn>8 % de l'éolien de l'UE mais < 1 % de l'électricité mondiale</jn>.`],
+[1,`<rs>Énergie marémotrice</rs> : <vt>centrale de la Rance (Saint-Malo)</vt>, <bl>années 1960</bl>. <vi>Les détracteurs craignent que les barrages détruisent réserves naturelles et sanctuaires d'oiseaux.</vi>`],
+[3,`<b>B. Tourisme.</b> Le tourisme côtier et maritime = <jn>≥ 50 %</jn> du tourisme mondial. Deux formes côtières : <rs>tourisme balnéaire</rs> (de masse) et <rs>écotourisme</rs> (durable mais encore marginal). <vi>Pression sur les littoraux : urbanisation, hausse des revenus (Chine), retraite des baby-boomers.</vi> <vt>France : balnéaire = 1/3 de l'activité touristique</vt> (<jn>5 % de l'emploi côtier</jn>).`],
+[3,`<b>Croisières</b> : <jn>37,2 millions de croisiéristes en 2025</jn> (+ 7,7 %), croissance annuelle <jn>5,9 %</jn> (1990-2024). <vt>Caraïbes 44 %, Méditerranée 15 %, Europe continentale 13 % (Baltique : Copenhague, Saint-Pétersbourg, Helsinki)</vt> ; Amérique du Nord ≈ 3 croisiéristes sur 5 ; États-Unis 1ers en recettes. Asie-Pacifique : part faible.`],
+[2,`<vi>Pression écologique : pollution de l'eau et des côtes, destruction des fonds marins, risque en Arctique/Antarctique (nettoyage impossible après marée noire) ; un grand navire émet autant de CO₂ que <jn>70 000 voitures</jn>.</vi>`],
+[3,`<b>C. Flux matériels.</b> Commerce mondial = <jn>52 % du PIB mondial en 2020 (35 % en 1999)</jn> ; croissance plus rapide que le PIB depuis les années 1980. Flux dominés par la <rs>Triade élargie</rs> (Amérique du Nord, Europe occidentale, Asie de l'Est, surtout la côte est de la Chine) ; <jn>15 États = 70 % des flux</jn>. <vi>Les pays en développement sont marginalisés (coût élevé des transports).</vi>`],
+[3,`Le transport maritime assure <jn>> 90 %</jn> du commerce mondial : de loin le plus rentable pour les marchandises en masse (<jn>≈ 3 000 pétroliers, 15 000 méthaniers, 10 000 porte-conteneurs</jn>).`],
+[3,`<b>La conteneurisation</b>, condition de possibilité de la mondialisation : ports à conteneurs équipés de grues (peu de main-d'œuvre), dimensions standardisées → <rs>plateforme multimodale</rs> (navire, camion, barge, train). <vi>Avant : marchandises déballées et chargées à la main, plus de temps, de main-d'œuvre et d'argent.</vi> Résultat : <rs>économies d'échelle</rs> (<jn>20 pieds = 300 caddies ou 1 million de crayons</jn>), marchandises protégées.`],
+[3,`<b>Routes conteneurs est-ouest</b> : <vt>1. transpacifique (Chine–États-Unis) ; 2. Extrême-Orient–Europe ; 3. transatlantique</vt>. La Chine traite plus de conteneurs que tout autre pays.`],
+[2,`<vi>Porte-conteneurs plus écologique par tonne :</vi> <jn>40× moins de CO₂ qu'un avion-cargo, 3× moins qu'un poids lourd ; 2,5× plus économe que le rail, 7× que la route</jn>. <vi>Mais</vi> <jn>60 %</jn> du trafic sous <rs>pavillon de complaisance</rs> : aucun contrôle, aucune taxe, au détriment de la nature et des travailleurs.`],
+[3,`<b>Flux immatériels.</b> <jn>98 %</jn> du trafic Internet international transite par des <rs>câbles sous-marins</rs> (fibre optique) : <jn>> 1,3 million de km début 2020 (32 tours de la Terre)</jn> ; premiers câbles télégraphiques <bl>dès les années 1850</bl>. Flux financiers et de communication.`],
+[3,`<b>D. Flux migratoires.</b> La plupart des migrations sont intrarégionales ; les migrations légales transocéaniques se font surtout par avion. Les migrants irréguliers traversent la <vt>Méditerranée (voie principale : Méditerranée centrale, Libye → Italie)</vt> et, bien moins, la <vt>mer des Caraïbes</vt>.`],
+[2,`<vi>La Méditerranée est une interface entre pays riches et pauvres : motifs économiques, mais aussi guerres et persécutions (Kurdes, Syriens, Afghans) ; l'Europe et l'espace Schengen sont vus comme un eldorado.</vi>`],
+[3,`<b>Réponse de l'UE</b> : (1) <rs>militarisation et surveillance des frontières maritimes</rs> (<rs>Frontex</rs>, <rs>SIVE</rs>) ; (2) <rs>diplomatie de la migration / externalisation</rs> (Libye, Tunisie, Maroc ; projet de « hubs » de retour : Rwanda, Ouganda, Ouzbékistan évoqués).`],
+[3,`<vi>Drame humain</vi> : <jn>2 108 morts ou disparus en 2025</jn>, <jn>> 34 000 depuis 2014</jn> (OIM). <rs>Paradoxe de la mondialisation</rs> : liberté de circulation des biens et capitaux, mais durcissement pour les personnes (<vt>mur États-Unis/Mexique, barrière en mer Égée</vt>).`]]},
+{p:"II",h:"II. Des espaces maritimes intégrés de manière inégale : un processus sélectif",items:[
+[3,`<b>Problématique</b> : comment les espaces maritimes deviennent-ils de plus en plus importants dans la mondialisation ? <rs>Interface</rs> = zone de contact et d'échanges. Les <rs>façades maritimes</rs> concentrent ports, infrastructures et activités ; <jn>≈ 90 %</jn> du commerce mondial est maritime.`],
+[3,`<b>Trois grandes façades</b> (Triade élargie) : <vt>Asie de l'Est (Tokyo, Shanghai, Hong Kong ; 1re façade)</vt>, <vt>Northern Range (Le Havre → Hambourg)</vt>, <vt>Amérique du Nord (Los Angeles/Long Beach, côte Est : New York)</vt>. <vi>Fort pouvoir de décision ; la majorité des dix premiers ports mondiaux est en Asie, surtout en Chine.</vi>`],
+[2,`Les ports accueillent aussi des zones industrielles (<vt>Rotterdam : pétrole importé, raffiné, exporté</vt>).Ports secondaires/spécialisés : <vt>Melbourne, Dubaï, Santos</vt> → <rs>hiérarchie portuaire</rs>.`],
+[3,`<b>Arrière-pays / avant-pays.</b> <rs>Hinterland</rs> : territoire intérieur desservi par le port. <rs>Foreland</rs> : espaces maritimes et pays étrangers avec lesquels il échange. Les ports sont des portes d'entrée/sortie de la mondialisation et des <rs>points de connexion multimodale</rs> (bateaux, trains, camions, voies fluviales, pipelines).`],
+[3,`<b>Northern Range</b> : <jn>> 30 ports sur ≈ 700 km, ≈ 10 % des échanges mondiaux, ≈ 1 Md t/an</jn> ; 2e interface mondiale après l'Asie de l'Est. Produits : manufacturés chinois, pétrole, matériel informatique.`],
+[3,`<vi>Limites de la Northern Range</vi> : <vi>ancienneté des ports</vi> (<vt>Hambourg, Brême, Rotterdam</vt> à moderniser) ; <vi>contraintes naturelles</vi> (<vt>Manche</vt> : zones protégées, tempêtes, risques d'échouement, routes réglementées au <vt>Pas-de-Calais</vt>) ; <vi>concurrence avec la pêche</vi> ; <vi>concurrence des ports asiatiques</vi> : <vt>Rotterdam</vt> <jn>1er en 2005 → 10e en 2021</jn>.`],
+[3,`<b>B.1 Les « petits malins » (1re stratégie)</b> : <vt>Taïwan, Chine, Corée du Sud</vt> s'intègrent par le commerce maritime. La Chine ouvre ses ports et relie littoral et arrière-pays. <vt>Port de Shanghai : centre-ville → Waigaoqiao → Yangshan</vt> (navires toujours plus grands). Moyen-Orient et Afrique du Nord : exportation de pétrole et de gaz. <rs>Pays-ateliers</rs> : <vt>Vietnam, Thaïlande</vt>.`],
+[3,`<b>B.2 Les « passagers clandestins » (2e stratégie, « manger les miettes »)</b> : <rs>pavillons de complaisance</rs> (<vt>Panama, Libéria, îles Marshall</vt>) ; <rs>paradis fiscaux</rs> (<vt>Caraïbes, Bermudes</vt>) – <vi>anonymat financier, blanchiment</vi> ; <rs>ZES et zones franches</rs> (<vt>Colón, près du canal de Panama</vt> ; la Chine en a largement usé) ; <rs>hubs</rs> des grandes compagnies (<vt>Benjamin Franklin (CMA CGM), Malte</vt> ; <jn>MSC, Maersk, CMA CGM</jn>).`],
+[2,`<vi>Ces activités peuvent avoir des conséquences sociales et environnementales ; l'intégration ne garantit pas un développement durable et certains espaces restent menacés de marginalisation.</vi>`],
+[3,`<b>B.3 Périphéries marginalisées (divergences)</b> : <rs>PMA</rs> à l'écart ; <rs>piraterie</rs> (<vt>golfe de Guinée, mer d'Arabie</vt>) → <vi>difficultés des États riverains, investissements découragés, échanges perturbés</vi>.`],
+[3,`<vi>Éloignement et vulnérabilité</vi> : <vt>Fidji, Seychelles, Kiribati</vt> (élévation du niveau de la mer, submersion). <rs>Pays enclavés</rs> : dépendance des voisins, parfois conflits pour un accès à la mer.`],
+[2,`<b>Conclusion</b> : la mondialisation se reflète dans la <rs>maritimisation</rs>, mais l'intégration est inégale ; on peut toutefois s'intégrer à la mondialisation sans accès direct à la mer.`]]},
+{p:"III",h:"III. Enjeux géostratégiques et rivalités de puissance dans les espaces maritimes",items:[
+[3,`<b>A. Canaux et détroits : points d'étranglement.</b> <rs>Détroit</rs> = passage naturel étroit ; <rs>canal</rs> = passage artificiel. <rs>Points d'étranglement (chokepoints)</rs> : trafic concentré sur des espaces limités. <vt>Ormuz et Malacca</vt> : approvisionnement énergétique de la Chine ; <vt>détroits de Taïwan et de Corée</vt> : commerce asiatique ; <vt>canal de Suez</vt> élargi pour les porte-conteneurs.`],
+[3,`<vi>Vulnérables aux crises, conflits et problèmes de circulation : peu nombreux, difficiles à remplacer.</vi> <vt>Suez</vt> : construit au <bl>XIXe siècle</bl> par des puissances européennes (françaises, britanniques), en territoire égyptien.`],
+[3,`<b>Raison a) physique / naturelle</b> : <vt>canal de Panama</vt> utilise <jn>66 %</jn> de l'eau douce du pays pour ses écluses ; <vi>sécheresse → nombre de navires limité → retards et perturbation du commerce</vi>.`],
+[3,`<b>Raison b) géopolitique</b> : <vt>détroit d'Ormuz</vt>, tensions <vt>Iran / États-Unis / Israël</vt>. <bl>Février 2026</bl> : frappes américaines et israéliennes contre l'Iran ; l'Iran menace et attaque des navires. <bl>Mars 2026</bl> : trafic <jn>−95 %</jn> → <vi>hausse des prix de l'énergie et des carburants</vi>.`],
+[3,`<b>Raison c) les deux combinées</b> : <vt>mer Rouge / Suez / Bab el-Mandeb</vt>, route essentielle Asie–Europe. <vt>Houthis (Yémen, guerre civile)</vt> : drones et missiles contre navires marchands, <vi>en soutien aux Palestiniens et au Hamas (guerre à Gaza)</vi>. <bl>Depuis novembre 2023</bl> : trafic <jn>− 1/3</jn> ; contournement de l'Afrique par le <vt>cap de Bonne-Espérance</vt>.`],
+[3,`<bl>Mars 2021</bl> : échouement de l'<vt>Ever Given</vt> à Suez → blocage <jn>6 jours, 422 navires immobilisés</jn>, coût de plusieurs milliards de dollars par jour.`],
+[3,`<b>B. Rivalités entre puissances maritimes.</b> <rs>Liberté des mers</rs> (défendue par les <vt>États-Unis</vt>) ; marines capables de protéger les routes et lutter contre la piraterie, mais aussi d'exercer une pression : <rs>diplomatie de la canonnière</rs>. Seules quelques puissances ont les moyens d'une présence multi-régions.`],
+[2,`<vt>États-Unis</vt> : flottes réparties dans le monde, supériorité navale, attention à l'<vt>Indo-Pacifique</vt> <bl>depuis les années 2010</bl>. <vt>Russie et Chine</vt> : marines importantes, la Chine renforce ses capacités navales. <vt>France</vt> : présence mondiale grâce aux DROM-COM et bases.`],
+[3,`<b>C. Convention de Montego Bay (ONU, <bl>1982</bl>)</b> :<rs>ZEE</rs> (<jn>200 milles marins</jn>, droits exclusifs sur les ressources, liberté de navigation pour les autres) ; <rs>haute mer</rs> (<jn>≈ 65 %</jn>, aucun État) ; <rs>plateau continental</rs> (fonds marins et sous-sol, pas la colonne d'eau).`],
+[2,`<vt>Portugal (Madère)</vt> et <vt>Polynésie française (Tahiti)</vt> cherchent à étendre leur plateau continental. <vt>États-Unis</vt> : l'une des plus grandes ZEE mais <vi>n'ont pas ratifié la convention</vi>. <vt>Arctique</vt> : délimitations à enjeu (fonte des glaces, routes, pétrole).`],
+[3,`<vt>Chine / Philippines</vt> : <bl>2016</bl>, tribunal arbitral international favorable aux Philippines en mer de Chine méridionale. <vi>Plus les espaces sont intéressants, plus les tensions augmentent et menacent la liberté de navigation.</vi>`],
+[2,`<b>D. Tensions complexes.</b> <vt>Îles artificielles chinoises</vt> en mer de Chine méridionale : présence militaire/économique, extension de la ZEE. <rs>Nouvelles routes de la soie</rs> : ports, pipelines au <vt>Pakistan</vt> ; participations dans des gestionnaires portuaires ; <vi>endettement et dépendance</vi> (<vt>Djibouti</vt>).`],
+[3,`<rs>Conflits hybrides</rs> : États, groupes armés, terroristes, acteurs privés ; drones peu coûteux (<vt>Houthis</vt>), sabotages suspectés de câbles. <rs>Flottes fantômes</rs> : <jn>≈ 600 navires russes</jn> contournant les sanctions (guerre en Ukraine) ; <vi>risques pour la sécurité maritime et l'environnement</vi>.`],
+[3,`<b>Étude de cas : la mer de Chine méridionale.</b> <vi>Carrefour vital</vi> : <jn>30 % du commerce maritime mondial, 60 % des exportations d'Asie de l'Est, moitié du tonnage</jn> via <vt>Malacca</vt> ; <jn>3,6 Md de barils</jn> ; <jn>> 20 Mt de poissons/an (≈ 500 M de personnes)</jn>.`],
+[3,`<vi>Rivalités</vi> : <bl>depuis 1947</bl>, la Chine revendique <jn>≈ 90 %</jn> via la <rs>ligne des neuf traits</rs> contre les ZEE de <vt>Philippines, Vietnam, Malaisie, Brunei, Taïwan</vt> (<vt>Spratleys, Paracels</vt>). <bl>2016</bl> : La Haye donne raison aux Philippines, Pékin refuse ; <rs>poldérisation</rs> (<vt>Fiery Cross</vt>) ; les <vt>États-Unis</vt> déploient leur marine pour la liberté de navigation.`],
+[2,`<vi>Catastrophe écologique</vi> : <jn>2,5 % de la surface océanique mais 12 % des prises</jn> ; pêche intensive (<jn>jusqu'à 17 000 navires chinois</jn>) → stocks <jn>− 90 % depuis <bl>2000</bl></jn> ; <jn>moitié des récifs</jn> détruite par dragages et îles artificielles.`]]},
+{p:"IV",h:"IV. Les enjeux environnementaux dans les espaces maritimes",items:[
+[3,`<b>1. Changement global.</b> Les océans absorbent <jn>1/4 du CO₂</jn> humain → <rs>acidification</rs> (coraux, organismes à coquille) → <vi>menace sur la biodiversité marine</vi>.`],
+[3,`<vi>Élévation du niveau de la mer</vi> (fonte des glaciers continentaux + dilatation thermique) : <jn>≈ 300 millions de personnes</jn> exposées aux inondations côtières ; lien avec la <rs>littoralisation</rs>.`],
+[2,`<vt>Bangladesh</vt> : delta du Gange, du Brahmapoutre et de la Meghna (populations, terres agricoles, infrastructures). <vt>Daytona Beach (États-Unis)</vt> : érosion côtière. <vt>Japon</vt> : digues contre les tsunamis.`],
+[3,`<b>2. Surexploitation.</b> <jn>35 %</jn> des stocks étudiés sont surexploités (pêchés plus vite qu'ils ne se reproduisent) → <vi>disparition d'espèces, perturbation de la biodiversité, fragilisation des activités de pêche</vi>.`],
+[2,`<b>3. Pollutions.</b> <vt>Mer Baltique</vt> (mer peu profonde : résidus de médicaments), déchets plastiques, filets abandonnés qui piègent les animaux, <bl>tsunami du Japon (2011)</bl> déplaçant des déchets vers le Pacifique, <rs>marées noires</rs> (<vi>conséquences graves sur écosystèmes, littoraux, pêche, tourisme</vi>).`]]},
+{p:"V",h:"V. La France, puissance maritime ?",items:[
+[3,`<rs>Puissance maritime</rs> : maîtrise de la mer et capacité à faire prévaloir ses vues ; facteurs : flottes militaire et de commerce, place de la mer dans l'économie, protection des ressources. <vi>La France les possède mais dans une mesure moindre que d'autres puissances → on interroge sa place.</vi>`],
+[3,`<b>I. Dimension spatiale.</b> Domaine maritime <jn>> 10,2 M km²</jn> (<vt>Polynésie 4 804 000, TAAF 1 727 000, Nouvelle-Calédonie 1 364 000 km²</vt>) : <jn>2e mondial après les États-Unis</jn>, bien avant l'Australie et la Russie. <jn>96 %</jn> en outre-mer ; ZEE = <jn>7 % des ZEE mondiales</jn> pour <jn>0,45 % des terres émergées</jn>.`],
+[3,`<vi>Héritage colonial</vi> : territoires dans les empires français dès le <bl>XVIIe</bl> ou au <bl>XIXe siècle</bl> (Tahiti). <bl>1946</bl> : Guyane, Réunion, Martinique, Guadeloupe départements ; <bl>2011</bl> : Mayotte. <bl>1946</bl> territoire d'outre-mer puis <bl>1996</bl> « pays » à autonomie renforcée pour la Polynésie. La France garde la défense et une présence navale.`],
+[2,`Répartition : <vt>Pacifique (Wallis-et-Futuna, Nouvelle-Calédonie, Polynésie)</vt> ; <vt>Atlantique/Caraïbes (Guyane, Martinique, Guadeloupe, Saint-Martin, Saint-Pierre-et-Miquelon, Clipperton)</vt> ; <vt>océan Indien (La Réunion – 860 000 hab., Mayotte, îles Éparses, Kerguelen)</vt> ; <vt>Antarctique (Terre Adélie)</vt>.`],
+[3,`<b>Élargissement : Extraplac</b> (article 76 de Montego Bay) : <bl>décrets de 2015</bl> (Guyane, Kerguelen, Martinique/Guadeloupe, Nouvelle-Calédonie : <jn>579 000 km²</jn>) et <bl>2021</bl> (Réunion <jn>58 000</jn>, Saint-Paul et Amsterdam <jn>93 000</jn>) → plateau de <jn>730 000 km²</jn> ; encore <jn>≈ 500 000 km²</jn> possibles (sud-est Nouvelle-Calédonie, Polynésie).`],
+[3,`<vi>Points de tension</vi> : <vt>Saint-Pierre-et-Miquelon</vt> (demande de<bl>2014</bl>, opposition du <vt>Canada</vt>) ; <vt>Clipperton</vt> (<bl>souveraineté reconnue par le Mexique depuis 1959</bl>, mais ZEE de <jn>435 331 km²</jn> contestée) ; <vt>Tromelin</vt> (<jn>ZEE 280 000 km²</jn>, contesté par Maurice) ; <vt>îles Éparses</vt> (Madagascar, Comores; <bl>colonies en 1896</bl>, <bl>rattachées aux TAAF en 2007</bl>) : plus de la moitié du <vt>canal du Mozambique</vt> (passage maritime, hydrocarbures).`],
+[3,`<b>II. Rôle des espaces maritimes dans l'économie.</b> <jn>7e PIB mondial (FMI 2026)</jn> ; <jn>75 %</jn> du commerce en volume par mer ; <jn>> 300 Mt</jn>/an dans les ports ; <jn>99 %</jn> du pétrole importé (États-Unis, Kazakhstan, Nigeria en 2022). <jn>Marseille 40 %, Le Havre 30 %, Nantes-Saint-Nazaire 14 %</jn> du trafic pétrolier (84 %).`],
+[3,`<vi>Interfaces puissantes mais en perte de vitesse</vi> : ports sur la <vt>Northern Range, l'Atlantique et la Méditerranée</vt> ; <jn>66 ports, 442 000 emplois, 11 Grands Ports</jn> ; conteneurs = <jn>15 %</jn> du trafic (<jn>50 % Le Havre, 25 % Marseille</jn>). <vt>Le Havre : 43e mondial, 6e de la Northern Range, 3,1 M d'EVP</vt>.`],
+[3,`<vi>Faiblesses</vi> : <vi>arrière-pays faible et mal desservi (fret ferroviaire et fluvial), situation périphérique par rapport aux grandes routes et à la mégalopole européenne, concurrence de Rotterdam, Anvers, Hambourg, Brême.</vi> Atout : entrée de la Manche.`],
+[3,`<vi>Marine marchande en déclin</vi> : la plupart des navires sous <rs>pavillon de complaisance</rs> ; <vt>CMA CGM (Marseille)</vt> : <jn>200 lignes, 450 ports, 120 pays</jn>, <jn>4e mondial</jn> (Maersk, COSCO, MSC) mais peu de navires sous pavillon français.`],
+[2,`<b>Ressources minérales faibles</b> : forages Manche/Atlantique décevants (fin 1960-début 1970) ; <bl>loi du 30 décembre 2017</bl> : fin des forages en mer (abandon du permis « Guyane Maritime » en <bl>2019</bl>, refus de « Juan de Nova Maritime Profond » en <bl>février 2020</bl>). Ressources prometteuses (sulfures, encroûtements cobaltifères en Polynésie, nodules à<vt>Clipperton</vt>) non exploitables à court terme.`],
+[2,`<b>Ressources halieutiques</b> : abondantes en<vt>Manche/Atlantique</vt>, thon aux <vt>Éparses</vt>, légine à <vt>Kerguelen et Crozet</vt> ; faibles en Méditerranée (sauf thon rouge) ; <vt>Saint-Pierre-et-Miquelon : de la morue (disparue début 1990) au concombre de mer</vt> ; Antilles, Nouvelle-Calédonie et Polynésie plutôt pauvres.`],
+[2,`<jn>730 000 t</jn> de produits de la mer (<jn>≈ 2,8 Md€</jn>) : pêche <jn>486 000 t</jn>, conchyliculture <jn>205 000 t</jn>, pisciculture <jn>39 000 t</jn> ; huîtres, thon, moules, merlu.`],
+[3,`<b>Brexit</b> : eaux britanniques poissonneuses (<jn>≈ 40 %</jn> des captures UE ; <jn>30 %</jn> des captures françaises, 50 % pour les Bretons, 75 % pour les Hauts-de-France ; lieu noir 92 %, hareng 74 %). Compromis de dernière minute : quotas <jn>− 25 %</jn> (le UK demandait − 80 %) ; <bl>depuis juin 2026</bl> négociation annuelle.`],
+[3,`<b>Protection de l'environnement marin</b> : AMP <jn>0,8 % en 2009 → > 30 % en 2020</jn> (réserve des <vt>Glorieuses</vt>). <vt>Polynésie</vt> : Marine nationale contre la surpêche, <bl>pêche au requin interdite depuis 2012</bl> → plongée à <vt>Rangiroa et Fakarava (Tuamotu)</vt>.`],
+[3,`<vi>Limites</vi> : <jn>< 1,7 %</jn> de la ZEE en protection intégrale/haute (les plus efficaces), dont <jn>80 % dans les TAAF</jn> ; Méditerranée <jn>60 % AMP / 0,1 %</jn> ; Atlantique-Manche-mer du Nord <jn>40 % / < 0,01 %</jn> ; Mayotte <jn>100 % / 0,003 %</jn>. <vi>Les parcs naturels marins sont plus un outil d'aménagement du territoire : contraintes définies par les usagers.</vi>`],
+[3,`<b>III. Affirmation militaire.</b> Marine <jn>7e mondiale, rang 2</jn> : peut intervenir à l'échelle internationale mais pas mener plusieurs opérations majeures simultanées. <jn>4 SNLE</jn> (Triomphant, Téméraire, Vigilant, Terrible) : dissuasion permanente. Seule avec les États-Unis à avoir un <vt>porte-avions nucléaire (Charles de Gaulle)</vt>, remplacé par le <vt>PA-NG</vt> en <bl>2038</bl>.`],
+[2,`Bases outre-mer + accords : <vt>Djibouti</vt> (mer Rouge), <vt>Émirats arabes unis</vt>, <bl>base permanente d'Abu Dhabi (Port Zayed) depuis 2009</bl> : présence sur tous les océans.`],
+[3,`<b>Marine et influence diplomatique</b> : <vt>mer Rouge</vt> – opération européenne <vt>Aspides</vt> (<bl>depuis décembre 2023</bl>) contre missiles et drones houthis ; <vt>Atlantique</vt> face aux sous-marins russes (avec l'OTAN) ; <vt>Afrique de l'Ouest</vt> – opération <vt>Corymbe</vt> (> 40 ans) ; <vt>Manche</vt> – sauvetage de migrants ; <vt>Caraïbes</vt> – narcotrafic ; piraterie dans l'océan Indien.`],
+[2,`<bl>2020</bl> : incident franco-turc au large de la <vt>Libye</vt> (frégate turque verrouillant un navire français au radar), dans le contexte de la guerre civile libyenne et de l'ambition turque de lier les ZEE (hydrocarbures).`],
+[3,`<vi>Limites</vi> : <jn>− 20 %</jn> de bâtiments déployés en 20 ans (fin de la guerre froide, économies) ; incapacité à faire face à plusieurs opérations d'importance simultanées. <b>Bilan</b> : puissance maritime de rang 2 — vaste ZEE et marine de premier plan mais ports, marine marchande et protection effective limités.`]]}
+];
+
+/* ================= EXTRA FLASHCARDS [partie, étoiles, type, recto, verso] ================= */
+const EXTRA=[
+["intro",3,"exemple",`Grandes zones de forage offshore ?`,`Golfe Persique (gisement de Safaniya, Arabie saoudite), golfe du Mexique (États-Unis, Mexique), bassin de Santos (Brésil), mer du Nord (Norvège), golfe de Guinée.`],
+["intro",2,"exemple",`Pays de l'éolien offshore ?`,`Royaume-Uni, Allemagne, Danemark, Pays-Bas, Suède.`],
+["intro",2,"exemple",`Quatre grandes zones de pêche mondiales ?`,`Pacifique Nord-Ouest (1re), Atlantique Nord-Est (+ Arctique adjacent), Pacifique Sud-Est (Panama → cap Horn), océan Indien.`],
+["intro",1,"exemple",`Principales puissances halieutiques ?`,`Chine, Indonésie, Inde, États-Unis, Russie, Pérou, Vietnam.`],
+["intro",2,"exemple",`Principales destinations de croisière ?`,`Caraïbes (44 %), Méditerranée (15 %), Europe continentale / Baltique (13 %) ; Alaska 6e.`],
+["intro",3,"exemple",`Axe principal des migrations irrégulières vers l'Europe ?`,`Méditerranée centrale (Libye → Italie) ; Caraïbes dans une bien moindre mesure.`],
+["intro",2,"exemple",`Exemples du paradoxe de la mondialisation ?`,`Mur entre le Mexique et les États-Unis ; barrière en mer Égée ; hubs de retour hors UE (Rwanda, Ouganda, Ouzbékistan évoqués).`],
+["II",3,"exemple",`Les trois grandes façades maritimes ?`,`Asie de l'Est (Tokyo, Shanghai, Hong Kong), Northern Range (Le Havre → Hambourg), Amérique du Nord (Los Angeles/Long Beach, New York).`],
+["II",2,"exemple",`Ports secondaires / spécialisés cités ?`,`Melbourne, Dubaï, Santos (exportation de ressources).`],
+["II",3,"exemple",`Étapes du port de Shanghai ?`,`Port historique du centre-ville → Waigaoqiao → Yangshan (navires toujours plus grands).`],
+["II",2,"exemple",`« Petits malins » (1re stratégie) ?`,`Taïwan, Chine, Corée du Sud ; pays-ateliers : Vietnam, Thaïlande ; Moyen-Orient et Afrique du Nord : pétrole et gaz.`],
+["II",2,"exemple",`Exemples de « passagers clandestins » ?`,`Pavillons : Panama, Libéria, îles Marshall · Paradis fiscaux : Caraïbes, Bermudes · Zone franche : Colón (Panama) · Hub : Malte, Benjamin Franklin (CMA CGM).`],
+["II",2,"exemple",`Zones de piraterie ?`,`Golfe de Guinée (longtemps l'une des principales) et certaines zones de la mer d'Arabie.`],
+["II",2,"exemple",`États insulaires menacés par la montée des eaux ?`,`Fidji, Seychelles, Kiribati.`],
+["III",3,"exemple",`Points d'étranglement cités ?`,`Ormuz, Malacca, détroits de Taïwan et de Corée, Bab el-Mandeb, canaux de Suez et de Panama.`],
+["III",2,"exemple",`Pays revendiquant des espaces en mer de Chine méridionale ?`,`Chine (≈ 90 %), Philippines, Vietnam, Malaisie, Brunei, Taïwan ; archipels des Spratleys et Paracels ; île artificielle de Fiery Cross.`],
+["III",2,"exemple",`Exemples de la Nouvelle route de la soie ?`,`Pakistan (ports, pipelines, infrastructures de transport) ; Djibouti (inquiétude sur l'endettement).`],
+["IV",2,"exemple",`Exemples de littoraux menacés / protégés ?`,`Bangladesh (delta Gange-Brahmapoutre-Meghna) ; Daytona Beach (érosion) ; Japon (digues anti-tsunami).`],
+["V",3,"exemple",`Où se trouve la ZEE française par océan ?`,`Pacifique : Wallis-et-Futuna, Nouvelle-Calédonie, Polynésie · Atlantique/Caraïbes : Guyane, Antilles, Saint-Martin, Saint-Pierre-et-Miquelon, Clipperton · Indien : Réunion, Mayotte, Éparses, Kerguelen · Antarctique : Terre Adélie.`],
+["V",2,"exemple",`Ressources halieutiques françaises remarquables ?`,`Thon (Éparses), légine (Kerguelen, Crozet), concombre de mer (Saint-Pierre-et-Miquelon), huîtres, moules, merlu ; requins protégés en Polynésie.`],
+["V",3,"exemple",`Contestations des ZEE/plateaux français ?`,`Canada (Saint-Pierre-et-Miquelon), Mexique (Clipperton), Maurice (Tromelin), Madagascar et Comores (îles Éparses, canal du Mozambique).`],
+["V",2,"exemple",`Missions de la Marine nationale ?`,`Aspides (mer Rouge), Corymbe (golfe de Guinée), Atlantique face aux sous-marins russes, Manche (migrants), Caraïbes (narcotrafic), piraterie dans l'océan Indien.`],
+["V",2,"exemple",`Ports français pétroliers et conteneurs ?`,`Marseille, Le Havre, Nantes-Saint-Nazaire ; conteneurs : 50 % au Havre, 25 % à Marseille.`],
+["intro",2,"date",`Années 1850 ?`,`Premiers câbles sous-marins (télégraphe).`],
+["intro",1,"date",`Années 1960 ?`,`Construction de la centrale marémotrice de la Rance (Saint-Malo).`],
+["intro",2,"date",`2025 ?`,`Record de 37,2 millions de croisiéristes ; 2 108 morts ou disparus en Méditerranée.`],
+["intro",2,"date",`2014 ?`,`Début des relevés du projet « migrants portés disparus » (OIM) : > 34 000 disparitions depuis.`],
+["II",3,"date",`2005 → 2021 ?`,`Rotterdam : 1er port mondial en 2005, 10e en 2021.`],
+["III",3,"date",`1982 ?`,`Signature de la convention de Montego Bay (CNUDM).`],
+["III",3,"date",`Mars 2021 ?`,`Échouement de l'Ever Given : Suez bloqué 6 jours, 422 navires immobilisés.`],
+["III",3,"date",`Novembre 2023 ?`,`Début des attaques houthies : trafic Bab el-Mandeb / Suez − 1/3.`],
+["III",3,"date",`Février – mars 2026 ?`,`Frappes américaines et israéliennes contre l'Iran ; à partir de mars, trafic à Ormuz − 95 %.`],
+["III",2,"date",`1947 et 2016 ?`,`1947 : la Chine revendique la mer de Chine méridionale (neuf traits). 2016 : décision arbitrale favorable aux Philippines.`],
+["IV",1,"date",`2011 ?`,`Tsunami au Japon : déchets déplacés vers l'océan Pacifique.`],
+["V",2,"date",`1946 / 2011 / 1996 ?`,`1946 : Guyane, Réunion, Martinique, Guadeloupe départements ; 2011 : Mayotte ; 1996 : Polynésie devient un « pays » à autonomie renforcée.`],
+["V",2,"date",`2015 et 2021 ?`,`Décrets d'extension du plateau continental (Extraplac) : 579 000 km² puis 58 000 + 93 000 km².`],
+["V",3,"date",`30 décembre 2017 ?`,`Loi prescrivant la fin des forages en mer sur le territoire français (abandon du permis Guyane Maritime en 2019, Juan de Nova en 2020).`],
+["V",2,"date",`2009 / 2012 / 2020 ?`,`2009 : base d'Abu Dhabi, 0,8 % d'AMP · 2012 : pêche au requin interdite en Polynésie · 2020 : > 30 % d'AMP ; incident franco-turc en Libye.`],
+["V",2,"date",`Décembre 2023 / juin 2026 ?`,`Décembre 2023 : opération Aspides (mer Rouge). Juin 2026 : négociation annuelle sur l'accès aux eaux britanniques (pêche, Brexit).`],
+["V",2,"date",`2038 ?`,`Porte-avions de nouvelle génération (PA-NG) remplaçant le Charles de Gaulle.`],
+["V",1,"date",`1896 / 1960 / 2007 ?`,`1896 : îles Éparses et Madagascar colonies françaises · 1960 : indépendance de Madagascar · 2007 : Éparses rattachées aux TAAF.`],
+["intro",3,"enjeu",`Pourquoi la conteneurisation est-elle une révolution ?`,`Chargement rapide par grues avec peu de main-d'œuvre, conteneurs standardisés transbordables (navire, camion, train, barge), marchandises protégées, économies d'échelle, coûts réduits, hausse du commerce mondial.`],
+["intro",3,"enjeu",`Quel paradoxe révèlent les flux migratoires ?`,`La mondialisation libéralise biens et capitaux, mais pas la circulation des personnes : barrières juridiques et physiques, durcissement des politiques migratoires.`],
+["intro",2,"enjeu",`Quelles limites au tourisme de masse et aux croisières ?`,`Bétonisation et fragilisation des côtes, pollution de l'eau et des côtes, destruction des fonds marins, CO₂ (1 navire = 70 000 voitures), risques en zones polaires.`],
+["intro",2,"enjeu",`Pourquoi les pavillons de complaisance posent-ils problème ?`,`Aucun contrôle, aucune taxe : au détriment de la nature et des travailleurs (60 % du trafic).`],
+["II",3,"enjeu",`Quelles limites pour la Northern Range ?`,`Ports anciens à moderniser, contraintes naturelles (Manche, tempêtes, échouements), concurrence avec la pêche, concurrence des ports asiatiques (Rotterdam 1er en 2005 → 10e en 2021).`],
+["II",2,"enjeu",`Conséquences de la piraterie ?`,`Limite le développement : investissements étrangers découragés, échanges perturbés, mauvaise image des États riverains.`],
+["II",3,"enjeu",`Conclusion de la partie II ?`,`Intégration inégale à la mondialisation maritime : grandes puissances, « petits malins », « passagers clandestins » et périphéries marginalisées ; on peut s'intégrer sans accès à la mer.`],
+["III",3,"enjeu",`Trois raisons de vulnérabilité des points d'étranglement ?`,`Saturation / contraintes naturelles (Panama, eau douce), raisons géopolitiques (Ormuz), combinaison des deux (mer Rouge – Suez – Bab el-Mandeb).`],
+["III",2,"enjeu",`Pourquoi les Nouvelles routes de la soie sont-elles contestées ?`,`Les pays bénéficiaires peuvent s'endetter fortement auprès de la Chine et en devenir dépendants (ex : Djibouti).`],
+["III",2,"enjeu",`Risques des flottes fantômes ?`,`Contournement des sanctions, sécurité maritime et environnement (marée noire), soupçons d'opérations clandestines (câbles sous-marins).`],
+["III",2,"enjeu",`Pourquoi la liberté des mers est-elle un enjeu de puissance ?`,`Défendue par les États-Unis pour la libre circulation ; mais les marines servent aussi à affirmer la puissance (diplomatie de la canonnière).`],
+["III",2,"enjeu",`Catastrophe écologique en mer de Chine méridionale ?`,`2,5 % de la surface océanique mais 12 % des prises ; stocks − 90 % depuis 2000 ; moitié des récifs détruits (dragages, îles artificielles).`],
+["IV",3,"enjeu",`Effets du changement climatique sur les océans ?`,`Absorption de 1/4 du CO₂ → acidification (coraux) ; fonte des glaciers + dilatation → élévation du niveau de la mer (300 millions de personnes exposées).`],
+["V",3,"enjeu",`La France est-elle une puissance maritime ? (atouts)`,`2e domaine maritime (10,2 M km²), 75 % du commerce par mer, CMA CGM 4e mondial,7e marine, SNLE, porte-avions nucléaire, présence sur tous les océans.`],
+["V",3,"enjeu",`La France est-elle une puissance maritime ? (limites)`,`Ports modestes (Le Havre 43e) et arrière-pays faible, peu de navires sous pavillon français, peu d'hydrocarbures et fin des forages, < 1,7 % de protection forte, marine réduite de 20 % en 20 ans.`],
+["V",2,"enjeu",`Impact du Brexit sur la pêche française ?`,`30 % des captures dans les eaux britanniques (75 % Hauts-de-France) : quotas − 25 %, négociation annuelle depuis juin 2026.`]
+];
+
+/*================= CARTES (flashcards) ================= */
+const CARDS=[
+...DEFS.map((d,i)=>({id:"d"+i,part:d[0],stars:d[1],type:"def",front:d[2],back:d[3]})),
+...NUMS.map((n,i)=>({id:"c"+i,part:n[0],stars:n[1],type:"chiffre",front:n[2]+" ?",back:`<b>${n[3]}</b>${n[4]?"<br><small>"+n[4]+"</small>":""}`})),
+...EXTRA.map((e,i)=>({id:"x"+i,part:e[0],stars:e[1],type:e[2],front:e[3],back:e[4]}))
+];
+
+/* ================= QCM ================= */
+const QS=[];
+function Z(p,q,a,k,w,r){QS.push({id:"q"+QS.length,p,q,a,k,w,r})}
+Z("intro",`Quelle part de la surface terrestre les mers et océans couvrent-ils ?`,`≈ 71 % (361 millions de km²)`,["71"],[[`≈ 96,5 %`,`Piège : 96,5 % est la part de l'EAU du globe stockée dans les océans, pas la part de la surface.`],[`≈ 50 %`,`Mauvais chiffre : les mers et océans couvrent bien plus de la moitié de la planète.`],[`≈ 90 %`,`Confusion avec la part du commerce mondial qui passe par la mer (> 90 %).`]],`Les océans couvrent 71 % de la surface (361 M km²) et contiennent 96,5 % de l'eau du globe.`);
+Z("intro",`Quelle part de l'eau du globe est stockée dans les océans, mers et baies ?`,`96,5 %`,["96.5"],[[`71 %`,`Confusion d'échelle : 71 % est la part de la SURFACE terrestre.`],[`65 %`,`65 % est la part de la haute mer parmi les mers et océans.`],[`90 %`,`90 % est la part du commerce mondial par voie maritime.`]],`96,5 % de l'eau du globe est dans les océans, mers et baies.`);
+Z("intro",`Comment appelle-t-on l'augmentation de l'utilisation des mers et des océans pour les échanges et les activités économiques ?`,`La maritimisation`,["maritimisation"],[[`La littoralisation`,`Confusion de notion : la littoralisation est la concentration des populations et activités sur les côtes.`],[`La conteneurisation`,`C'est l'usage de conteneurs standardisés, un moteur de la maritimisation mais pas sa définition.`],[`L'offshore`,`L'offshore est l'extraction de pétrole et gaz en mer.`]],`Maritimisation = usage croissant des mers pour échanges et activités ; littoralisation = concentration sur les côtes.`);
+Z("intro",`Quelle part de la production mondiale de pétrole et de gaz provient du forage offshore ?`,`≈ 30 %`,["30"],[[`≈ 10 %`,`Chiffre trop faible : l'offshore pèse près du tiers.`],[`≈ 50 %`,`Chiffre trop élevé par rapport au cours.`],[`≈ 75 %`,`75 % est la part du commerce français par voie maritime.`]],`Depuis les années 2000, ≈ 30 % de la production mondiale vient de l'offshore (1/3 des réserves de gaz, 1/4 de pétrole sous les fonds marins).`);
+Z("intro",`Quel est le plus grand gisement offshore au monde ?`,`Safaniya (golfe Persique, Arabie saoudite)`,["safaniya"],[[`Le bassin de Santos (Brésil)`,`Santos est une grande zone offshore citée, mais pas le plus grand gisement.`],[`La mer du Nord (Norvège)`,`Zone de forage importante, mais les trois plus grands gisements sont dans le golfe Persique.`],[`Le golfe de Guinée`,`Zone de forage citée mais pas la première.`]],`Safaniya : > 50 Md de barils (36 récupérables), à ≈ 165 miles au nord de Dharan.`);
+Z("intro",`Quelle est la plus grande zone de pêche au monde (22 Mt/an) ?`,`Le Pacifique Nord-Ouest`,["nord ouest"],[[`L'Atlantique Nord-Est`,`Grande zone de pêche (Islande, Norvège, Danemark…) mais pas la première.`],[`Le Pacifique Sud-Est`,`S'étend du Panama au cap Horn ; pas la première.`],[`L'océan Indien`,`Zone importante mais non la plus grande.`]],`Pacifique Nord-Ouest : de la mer de Béring à la mer de Chine orientale.`);
+Z("intro",`Quelle part de la production mondiale de poissons et fruits de mer la Chine assure-t-elle ?`,`35 %`,["35"],[[`17 %`,`17 % est la part des protéines animales fournies par les aliments aquatiques.`],[`12 %`,`12 % est la part des captures détournée vers des usages non alimentaires (ou des prises mondiales de la mer de Chine méridionale) : autre échelle.`],[`58 %`,`Chiffre inventé ; 58,5 millions est le nombre d'emplois de la pêche.`]],`La Chine = 35 % de la production mondiale.`);
+Z("intro",`Quel type de pêche utilise de puissants navires hauturiers et exporte sur de longues distances ?`,`La pêche industrielle`,["industriel"],[[`La pêche locale (artisanale)`,`C'est l'inverse : petits navires côtiers, peu mécanisés, pour les marchés locaux.`],[`La conchyliculture`,`Élevage de coquillages (cours sur la France), pas une pêche hauturière.`],[`La pisciculture`,`Élevage de poissons : ce n'est pas de la capture en haute mer.`]],`Pêche locale = petits espaces, marché local ; pêche industrielle = grands espaces, transformation et export.`);
+Z("intro",`Quelle part du tourisme mondial représente le tourisme côtier et maritime ?`,`Au moins 50 %`,["50"],[[`1/3`,`1/3 est la part du balnéaire dans le tourisme français.`],[`5 %`,`5 % est la part de l'emploi des régions côtières françaises.`],[`17 %`,`17 % concerne les protéines animales d'origine aquatique.`]],`Côtier et maritime ≥ 50 % du tourisme mondial.`);
+Z("intro",`Quelle est la première région de croisière (44 % en 2025) ?`,`Les Caraïbes`,["caraibe"],[[`La Méditerranée`,`2e destination (15 %).`],[`L'Europe continentale / Baltique`,`3e avec 13 %.`],[`L'Alaska`,`6e destination, 1,7 million de passagers.`]],`Caraïbes 44 %, Méditerranée 15 %, Europe continentale 13 %.`);
+Z("intro",`Quelle part du commerce mondial en volume passe par la mer ?`,`Plus de 90 %`,["90"],[[`75 %`,`75 % correspond au commerce français par voie maritime.`],[`52 %`,`52 % est la part du commerce mondial dans le PIB mondial (2020).`],[`60 %`,`60 % est la part du trafic sous pavillon de complaisance.`]],`Plus de 90 % du commerce mondial est maritime : le moyen le plus rentable pour les masses.`);
+Z("intro",`Quelle est la plus importante route conteneurs est-ouest ?`,`La route transpacifique (Chine – États-Unis)`,["transpacifique"],[[`Extrême-Orient – Europe`,`2e route.`],[`La route transatlantique`,`3e route.`],[`La route par le cap de Bonne-Espérance`,`C'est un contournement de Suez/Bab el-Mandeb, pas la route n° 1.`]],`Ordre : transpacifique, Extrême-Orient–Europe, transatlantique.`);
+Z("intro",`Comment nomme-t-on la baisse du coût unitaire quand on transporte de très grands volumes (conteneurs) ?`,`Les économies d'échelle`,["economie d echelle","economies d echelle"],[[`La hiérarchie portuaire`,`Elle désigne l'inégale importance des ports.`],[`Le paradoxe de la mondialisation`,`Il concerne la circulation des personnes vs biens et capitaux.`],[`La littoralisation`,`Concentration sur les côtes, pas un mécanisme de coût.`]],`Plus on transporte, moins chaque produit coûte cher.`);
+Z("intro",`Quelle part du trafic est assurée par des navires sous pavillon de complaisance ?`,`60 %`,["60"],[[`98 %`,`98 % est la part du trafic Internet par câbles sous-marins.`],[`15 %`,`15 % est la part des conteneurs dans le trafic maritime français.`],[`30 %`,`30 % est la part de l'offshore dans la production d'hydrocarbures.`]],`60 % du trafic : aucun contrôle ni taxe, au détriment de la nature et des travailleurs.`);
+Z("intro",`Quelle part du trafic Internet international transite par les câbles sous-marins ?`,`98 %`,["98"],[[`60 %`,`Chiffre des pavillons de complaisance.`],[`90 %`,`Part du commerce maritime mondial.`],[`1,3 %`,`Confusion avec 1,3 million de km de câbles.`]],`98 % du trafic Internet ; > 1,3 million de km de câbles (32 tours de la Terre).`);
+Z("intro",`Quelle est la voie principale d'accès des migrants irréguliers vers l'Europe par la mer ?`,`La Méditerranée centrale (Libye → Italie)`,["libye","centrale"],[[`La mer Égée`,`Citée pour la barrière qui y est installée, non comme voie principale.`],[`La mer des Caraïbes`,`Concernée dans une bien moindre mesure.`],[`L'océan Indien`,`Non citée comme voie migratoire vers l'Europe.`]],`Méditerranée centrale : voie principale.`);
+Z("intro",`Quel paradoxe de la mondialisation les migrations illustrent-elles ?`,`Libre circulation des biens et capitaux, mais durcissement des barrières pour les personnes`,[["biens","personnes"],["marchandises","migrants"],["capitaux","frontieres"],["capitaux","personnes"],["marchandises","personnes"]],[[`Les personnes circulent plus librement que les marchandises`,`C'est l'inverse.`],[`Tous les pays ont assoupli leurs politiques migratoires`,`Faux : la plupart s'opposent à leur libéralisation.`],[`Les migrations sont surtout transocéaniques par bateau`,`Les migrations légales se font surtout par avion et la plupart sont intrarégionales.`]],`Mur États-Unis/Mexique, barrière en mer Égée : biens et capitaux libres, personnes bloquées.`);
+Z("intro",`Combien de personnes sont mortes ou disparues en Méditerranée en 2025 ?`,`2 108`,["2108"],[[`Plus de 34 000`,`C'est le cumul depuis 2014.`],[`300 millions`,`C'est le nombre de personnes exposées aux inondations côtières.`],[`58,5 millions`,`Nombre d'emplois de la pêche et de l'aquaculture.`]],`2 108 en 2025 ; > 34 000 depuis 2014 (OIM).`);
+Z("II",`Quelle façade maritime s'étend du Havre à Hambourg ?`,`La Northern Range`,["northern range"],[[`La façade d'Asie de l'Est`,`Elle s'étend de Tokyo à Singapour/Hong Kong.`],[`La côte pacifique nord-américaine`,`Los Angeles et Long Beach.`],[`Le Pas-de-Calais`,`C'est une zone de routes réglementées de la Manche, pas la façade.`]],`Northern Range : > 30 ports sur ≈ 700 km, ≈ 10 % des échanges mondiaux.`);
+Z("II",`Comment nomme-t-on le territoire intérieur desservi par un port ?`,`L'arrière-pays (hinterland)`,["hinterland","arriere pays"],[[`L'avant-pays (foreland)`,`Il désigne les espaces maritimes et pays étrangers avec lesquels le port échange.`],[`La façade maritime`,`Ensemble de ports alignés sur un littoral.`],[`L'interface`,`Notion plus large : zone de contact entre deux espaces.`]],`Hinterland = terre ; foreland = mer et étranger.`);
+Z("II",`Comment nomme-t-on les espaces maritimes et pays étrangers avec lesquels un port échange ?`,`L'avant-pays (foreland)`,["foreland","avant pays"],[[`L'arrière-pays (hinterland)`,`Il est situé à l'intérieur des terres.`],[`La plateforme multimodale`,`Lieu de rencontre de plusieurs modes de transport.`],[`La ZEE`,`Espace juridique jusqu'à 200 milles marins, sans rapport avec cette notion.`]],`Foreland = côté mer et étranger.`);
+Z("II",`Quel rang mondial Rotterdam occupait-il en 2021 (1er en 2005) ?`,`10e`,["10","dixieme"],[[`1er`,`C'était le cas en 2005.`],[`43e`,`C'est le rang du Havre en 2026.`],[`3e`,`Rang non cité dans le cours.`]],`Rotterdam : 1er (2005) → 10e (2021) à cause des ports asiatiques.`);
+Z("II",`Quel port de Shanghai, en eau profonde, accueille des navires toujours plus grands ?`,`Yangshan`,["yangshan"],[[`Waigaoqiao`,`Étape intermédiaire.`],[`Colón`,`Zone franche du Panama.`],[`Le port du centre-ville`,`Port historique, devenu insuffisant.`]],`Centre-ville → Waigaoqiao → Yangshan.`);
+Z("II",`Citez un pays-atelier (modèle chinois d'industrie exportatrice).`,`Le Vietnam (ou la Thaïlande)`,["vietnam","thailande"],[[`Le Panama`,`Pays de pavillons de complaisance et de zone franche (« passagers clandestins »).`],[`Les Seychelles`,`État insulaire vulnérable (périphérie marginalisée).`],[`Les Bermudes`,`Paradis fiscal.`]],`Pays-ateliers : Vietnam, Thaïlande.`);
+Z("II",`Quels pays sont cités pour leurs pavillons de complaisance ?`,`Panama, Libéria, îles Marshall`,["panama","liberia","marshall"],[[`Danemark, Suisse, Chine`,`Pays d'armateurs ou de compagnies, non cités comme pavillons de complaisance.`],[`Bermudes, Caraïbes`,`Ce sont des paradis fiscaux.`],[`Vietnam, Thaïlande`,`Pays-ateliers.`]],`Un pavillon de complaisance = navire immatriculé dans un pays autre que celui des propriétaires.`);
+Z("II",`Quel type de territoire à fiscalité très faible attire capitaux et activités financières (Bermudes, Caraïbes) ?`,`Un paradis fiscal`,["paradis fiscal"],[[`Une zone franche`,`Espace aménagé avec droits de douane réduits ou supprimés pour attirer des entreprises.`],[`Un pavillon de complaisance`,`Concerne l'immatriculation des navires.`],[`Un hub`,`Plateforme portuaire de transbordement.`]],`Paradis fiscal ≠ zone franche ≠ pavillon de complaisance ≠ hub.`);
+Z("II",`Dans quel pays se situe la zone franche de Colón ?`,`Le Panama (près du canal)`,["panama"],[[`Malte`,`Exemple de hub maritime.`],[`La Chine`,`A beaucoup utilisé les ZES, mais Colón est ailleurs.`],[`Les Bermudes`,`Paradis fiscal.`]],`Colón : zone franche du Panama, plateforme logistique.`);
+Z("II",`Quel exemple de hub maritime est cité dans le cours ?`,`Malte`,["malte"],[[`Colón`,`Zone franche.`],[`Yangshan`,`Port en eau profonde de Shanghai.`],[`Rotterdam`,`Port de la Northern Range, pas l'exemple de hub.`]],`Hub : grands porte-conteneurs déposent, petits navires redistribuent.`);
+Z("II",`Quelle zone est marquée par la piraterie (attaques, enlèvements d'équipages) ?`,`Le golfe de Guinée`,["guinee"],[[`La mer Baltique`,`Elle est citée pour la pollution (médicaments).`],[`Les Caraïbes`,`Zone de croisières et de migrations.`],[`La mer du Nord`,`Zone d'éolien offshore et de pétrole.`]],`Piraterie : golfe de Guinée, mer d'Arabie.`);
+Z("II",`Comment appelle-t-on un pays sans accès direct à la mer ?`,`Un pays enclavé`,["enclave"],[[`Un PMA`,`Pays les moins avancés : critère de développement, non de géographie.`],[`Un pays-atelier`,`Pays industriel exportateur.`],[`Un petit État insulaire`,`Entouré de mer, mais isolé.`]],`Pays enclavés : dépendance des voisins pour accéder aux ports.`);
+Z("III",`Comment nomme-t-on un passage maritime ARTIFICIEL construit par l'homme ?`,`Un canal`,["canal"],[[`Un détroit`,`Passage naturel et étroit.`],[`Une façade maritime`,`Ensemble de ports.`],[`Une interface`,`Zone de contact entre deux espaces.`]],`Détroit = naturel ; canal = artificiel ; tous deux peuvent être des points d'étranglement.`);
+Z("III",`Quelle part de l'eau douce du pays le canal de Panama utilise-t-il pour ses écluses ?`,`66 %`,["66"],[[`95 %`,`95 % est la baisse de trafic à Ormuz.`],[`30 %`,`Chiffre faux ; 30 % = commerce de la mer de Chine méridionale.`],[`6 %`,`Confusion avec « 6 jours » de blocage de Suez.`]],`Panama : 66 % → vulnérable à la sécheresse.`);
+Z("III",`Quel détroit a vu son trafic chuter d'environ 95 % à partir de mars 2026 ?`,`Le détroit d'Ormuz`,["ormuz"],[[`Le détroit de Malacca`,`Vital pour la Chine, pas cité dans cette baisse.`],[`Bab el-Mandeb`,`Menacé par les Houthis (− 1/3 depuis nov. 2023).`],[`Le détroit de Taïwan`,`Passage important, non concerné ici.`]],`Ormuz : tensions Iran / États-Unis / Israël ; hausse des prix de l'énergie.`);
+Z("III",`Quel navire a bloqué le canal de Suez en mars 2021 ?`,`L'Ever Given`,["ever given"],[[`Le Benjamin Franklin`,`Porte-conteneurs de CMA CGM cité pour les hubs.`],[`Le Charles de Gaulle`,`Porte-avions français.`],[`Le Triomphant`,`SNLE français.`]],`Ever Given : 6 jours, 422 navires bloqués.`);
+Z("III",`Quel mouvement armé yéménite attaque les navires à Bab el-Mandeb avec drones et missiles ?`,`Les Houthis`,["houthi"],[[`Le Hamas`,`Soutenu par les Houthis, mais ce n'est pas le mouvement yéménite.`],[`Frontex`,`Agence européenne de surveillance des frontières.`],[`La flotte fantôme`,`Navires dissimulant leur identité, rien à voir avec les Houthis.`]],`Depuis nov. 2023 : trafic − 1/3, contournement par le cap de Bonne-Espérance.`);
+Z("III",`Jusqu'à quelle distance des côtes s'étend la ZEE ?`,`200 milles marins (≈ 370 km)`,["200"],[[`370 milles marins`,`370 km est l'équivalent en kilomètres, pas en milles.`],[`100 milles marins`,`Chiffre inexact.`],[`500 milles marins`,`Chiffre inexact.`]],`ZEE : 200 milles = 370 km.`);
+Z("III",`Quel espace n'appartient à aucun État (≈ 65 % des mers et océans) ?`,`La haute mer`,["haute mer"],[[`La ZEE`,`Appartient aux droits exclusifs de l'État côtier.`],[`Le plateau continental`,`Prolongement du territoire d'un État.`],[`La façade maritime`,`Notion économique, pas juridique.`]],`Haute mer = liberté de navigation et, sous conditions, exploitation.`);
+Z("III",`Quel espace donne des droits sur les ressources du fonds et du sous-sol mais pas sur les ressources halieutiques de la colonne d'eau ?`,`Le plateau continental`,["plateau continental"],[[`La ZEE`,`Elle couvre aussi les ressources halieutiques.`],[`La haute mer`,`N'appartient à aucun État.`],[`Le hinterland`,`Notion terrestre sans rapport.`]],`ZEE vs plateau continental : colonne d'eau ou fonds marins.`);
+Z("III",`En quelle année la convention de Montego Bay a-t-elle été signée ?`,`1982`,["1982"],[[`2016`,`Année de la sentence arbitrale Philippines / Chine.`],[`1947`,`Année de la revendication chinoise (neuf traits).`],[`2015`,`Année des premiers décrets Extraplac.`]],`CNUDM, 1982 : ZEE, plateau continental, haute mer.`);
+Z("III",`Quelle particularité pour les États-Unis vis-à-vis de la convention de Montego Bay ?`,`Une des plus grandes ZEE, mais ils ne l'ont pas ratifiée`,[["pas","ratifi"],["non","ratifi"],["jamais","ratifi"]],[[`Ils l'ont ratifiée et en sont les premiers défenseurs`,`Faux : ils n'ont pas ratifié, bien qu'ils défendent la liberté des mers.`],[`Ils n'ont aucune ZEE`,`Faux : ils ont l'une des plus grandes.`],[`Ils l'ont signée en 2016`,`2016 est la sentence arbitrale.`]],`Les États-Unis ne l'ont pas ratifiée.`);
+Z("III",`Comment appelle-t-on le déploiement de navires de guerre près d'un territoire pour faire pression ?`,`La diplomatie de la canonnière`,["canonniere"],[[`La liberté des mers`,`Principe de libre navigation.`],[`La poldérisation`,`Création d'îles artificielles.`],[`Un conflit hybride`,`Combine plusieurs formes de menaces.`]],`Liberté des mers ≠ diplomatie de la canonnière.`);
+Z("III",`Quelle part de la mer de Chine méridionale la Chine revendique-t-elle (neuf traits) ?`,`Près de 90 %`,["90"],[[`30 %`,`Part du commerce maritime mondial qui y transite.`],[`12 %`,`Part des prises mondiales de poissons.`],[`2,5 %`,`Part de la surface océanique mondiale.`]],`Revendication depuis 1947 ; décision de 2016 refusée par Pékin.`);
+Z("III",`En 2016, quel pays a obtenu gain de cause contre la Chine devant un tribunal arbitral ?`,`Les Philippines`,["philippines"],[[`Le Vietnam`,`Revendique aussi des ZEE mais n'est pas le requérant.`],[`Taïwan`,`Concerné par les revendications, pas par la décision.`],[`La Malaisie`,`Idem.`]],`La Chine refuse ce jugement.`);
+Z("III",`Comment nomme-t-on la transformation de récifs en îles artificielles militarisées ?`,`La poldérisation`,["polderisation"],[[`L'externalisation`,`Délégation de la surveillance des frontières à des pays tiers.`],[`La littoralisation`,`Concentration des populations sur les côtes.`],[`L'acidification`,`Phénomène chimique des océans.`]],`Exemple : Fiery Cross.`);
+Z("III",`Environ combien de navires composent la flotte fantôme russe ?`,`≈ 600`,["600"],[[`≈ 6 000`,`Ordre de grandeur erroné.`],[`≈ 60`,`Ordre de grandeur erroné.`],[`≈ 10 000`,`Nombre de porte-conteneurs en circulation.`]],`≈ 600 navires pour contourner les sanctions.`);
+Z("III",`Quelle stratégie chinoise finance ports et infrastructures au Pakistan ou à Djibouti ?`,`Les Nouvelles routes de la soie`,["route de la soie","routes de la soie"],[[`Le programme Extraplac`,`C'est le programme français d'extension du plateau continental.`],[`L'opération Aspides`,`Opération européenne en mer Rouge.`],[`La ligne des neuf traits`,`Tracé de revendication maritime.`]],`Risque : endettement et dépendance.`);
+Z("IV",`Quel phénomène résulte de l'absorption du CO₂ par les océans et menace les coraux ?`,`L'acidification`,["acidification"],[[`L'élévation du niveau de la mer`,`Causée par fonte des glaciers et dilatation de l'eau.`],[`La surpêche`,`Pêche trop rapide pour la reproduction.`],[`La littoralisation`,`Concentration humaine sur les côtes.`]],`Océans : 1/4 du CO₂ → acidification.`);
+Z("IV",`Combien de personnes sont exposées aux inondations côtières ?`,`≈ 300 millions`,["300"],[[`58,5 millions`,`Emplois de la pêche.`],[`500 millions`,`Personnes nourries par la mer de Chine méridionale.`],[`34 000`,`Morts en Méditerranée depuis 2014.`]],`≈ 300 millions.`);
+Z("IV",`Quelle part des stocks de poissons étudiés est surexploitée ?`,`35 %`,["35"],[[`17 %`,`Part des protéines animales d'origine aquatique.`],[`12 %`,`Usages non alimentaires / prises en mer de Chine méridionale.`],[`90 %`,`Baisse des stocks en mer de Chine méridionale depuis 2000.`]],`35 % surexploités.`);
+Z("IV",`Quel pays vulnérable a un delta traversé par le Gange, le Brahmapoutre et la Meghna ?`,`Le Bangladesh`,["bangladesh"],[[`Le Japon`,`Cité pour ses digues anti-tsunami.`],[`Kiribati`,`État insulaire du Pacifique.`],[`Les Seychelles`,`État insulaire de l'océan Indien.`]],`Bangladesh : delta exposé à la montée des eaux.`);
+Z("IV",`Quelle mer peu profonde est citée pour ses résidus de médicaments ?`,`La mer Baltique`,["baltique"],[[`La mer des Caraïbes`,`Citée pour les croisières et migrations.`],[`La mer de Chine méridionale`,`Citée pour la surpêche et les récifs.`],[`La mer Rouge`,`Zone de tensions.`]],`Baltique : pollutions persistantes.`);
+Z("V",`Quel rang mondial occupe le domaine maritime français ?`,`2e, après les États-Unis`,["deuxieme","2e","2eme","second"],[[`1er`,`Ce sont les États-Unis.`],[`7e`,`Rang de la Marine et du PIB.`],[`4e`,`Rang de CMA CGM.`]],`10,2 M km² ; 7 % des ZEE.`);
+Z("V",`Quelle part du domaine maritime français est située en outre-mer ?`,`96 %`,["96"],[[`7 %`,`Part de la ZEE française dans les ZEE mondiales.`],[`0,45 %`,`Part des terres émergées.`],[`50 %`,`Chiffre inexact.`]],`Outre-mer : 96 %.`);
+Z("V",`Quelle part des terres émergées représente le territoire terrestre de la République française ?`,`0,45 %`,["0.45"],[[`7 %`,`C'est la part de ses ZEE mondiales.`],[`96 %`,`Part du domaine maritime en outre-mer.`],[`10,2 %`,`Confusion avec 10,2 M km².`]],`7 % des ZEE mondiales pour 0,45 % des terres.`);
+Z("V",`Quel programme étend le plateau continental français au-delà de 200 milles ?`,`Extraplac`,["extraplac"],[[`Aspides`,`Opération navale en mer Rouge.`],[`Corymbe`,`Opération navale dans le golfe de Guinée.`],[`TAAF`,`Terres australes et antarctiques.`]],`Décrets 2015 et 2021.`);
+Z("V",`De quelle surface le plateau continental français a-t-il été étendu ?`,`730 000 km²`,["730"],[[`10,2 millions de km²`,`Domaine total.`],[`579 000 km²`,`Seulement les décrets de 2015.`],[`500 000 km²`,`Estimation des extensions encore possibles.`]],`579 000 + 58 000 + 93 000 = 730 000 km².`);
+Z("V",`Quel pays conteste la ZEE de Clipperton ?`,`Le Mexique`,["mexique"],[[`Le Canada`,`Concerne Saint-Pierre-et-Miquelon.`],[`Maurice`,`Concerne Tromelin.`],[`Madagascar`,`Concerne les îles Éparses.`]],`Clipperton : 435 331 km².`);
+Z("V",`Quel pays s'oppose à l'extension du plateau continental de Saint-Pierre-et-Miquelon ?`,`Le Canada`,["canada"],[[`Le Mexique`,`Clipperton.`],[`Maurice`,`Tromelin.`],[`Les Comores`,`Îles Éparses.`]],`Demande déposée en 2014.`);
+Z("V",`Quelle part du commerce français passe par la mer ?`,`75 %`,["75"],[[`90 %`,`Moyenne mondiale.`],[`99 %`,`Part du pétrole importé.`],[`84 %`,`Part du pétrole traité par trois ports.`]],`75 % du commerce ; 99 % du pétrole importé.`);
+Z("V",`Quel est le premier port français à l'échelle mondiale ?`,`Le Havre (43e)`,["havre"],[[`Marseille`,`Premier port pétrolier français (40 %).`],[`Nantes-Saint-Nazaire`,`14 % du pétrole.`],[`Rotterdam`,`Port néerlandais.`]],`Le Havre : 43e mondial, 6e de la Northern Range.`);
+Z("V",`Quel rang mondial occupe CMA CGM ?`,`4e`,["4","quatrieme"],[[`1er`,`Maersk.`],[`2e`,`COSCO.`],[`3e`,`MSC.`]],`CMA CGM : 4e, siège à Marseille.`);
+Z("V",`Que prescrit la loi du 30 décembre 2017 ?`,`La fin définitive des forages en mer sur le territoire français`,["forage"],[[`Plus de 30 % d'AMP`,`Objectif atteint en 2020.`],[`L'extension du plateau continental`,`Relève d'Extraplac.`],[`L'interdiction de la pêche au requin`,`Mesure polynésienne de 2012.`]],`Abandon des permis Guyane Maritime et Juan de Nova.`);
+Z("V",`Quelle part des captures françaises était réalisée dans les eaux britanniques avant le Brexit ?`,`30 %`,["30"],[[`40 %`,`Part des captures de l'UE.`],[`75 %`,`Hauts-de-France.`],[`25 %`,`Baisse des quotas.`]],`Quotas − 25 % ; négociation annuelle depuis juin 2026.`);
+Z("V",`Quelle part de la ZEE française bénéficie d'une protection intégrale ou haute ?`,`Moins de 1,7 %`,["1.7"],[[`Plus de 30 %`,`C'est la part en AMP.`],[`80 %`,`Part des TAAF dans les zones fortement protégées.`],[`0,8 %`,`AMP en 2009.`]],`AMP ≠ protection forte.`);
+Z("V",`Quel rang mondial occupe la Marine nationale ?`,`7e (rang 2)`,["7","septieme"],[[`2e`,`Domaine maritime.`],[`4e`,`CMA CGM.`],[`43e`,`Le Havre.`]],`Capacité d'intervention mondiale mais limitée en simultané.`);
+Z("V",`Combien de SNLE compte la Marine nationale ?`,`4`,["4","quatre"],[[`2`,`Trop peu pour la permanence.`],[`7`,`Rang de la Marine.`],[`11`,`Nombre de Grands Ports.`]],`Triomphant, Téméraire, Vigilant, Terrible.`);
+Z("V",`En quelle année le PA-NG doit-il remplacer le Charles de Gaulle ?`,`2038`,["2038"],[[`2009`,`Base d'Abu Dhabi.`],[`2026`,`Négociation sur les eaux britanniques /ZEE.`],[`2021`,`Décrets Extraplac.`]],`Seule marine avec les États-Unis à avoir un porte-avions nucléaire.`);
+Z("V",`Quelle opération européenne protège le trafic en mer Rouge contre les Houthis (depuis décembre 2023) ?`,`Aspides`,["aspides"],[[`Corymbe`,`Golfe de Guinée.`],[`Extraplac`,`Plateau continental.`],[`Frontex`,`Agence de surveillance des frontières.`]],`Frégates françaises.`);
+Z("V",`Quelle opération française, présente depuis plus de 40 ans, sécurise le golfe de Guinée ?`,`Corymbe`,["corymbe"],[[`Aspides`,`Mer Rouge.`],[`Extraplac`,`Programme d'extension.`],[`PA-NG`,`Porte-avions futur.`]],`Corymbe : Afrique de l'Ouest.`);
+Z("V",`Où la France dispose-t-elle d'une base militaire permanente depuis 2009 ?`,`Abu Dhabi (Port Zayed)`,["abu dhabi","zayed"],[[`Djibouti`,`Accord de coopération stratégique en mer Rouge.`],[`Les Kerguelen`,`Petit contingent / scientifiques.`],[`Tromelin`,`Banc de sable contesté.`]],`Abu Dhabi : base permanente depuis 2009.`);
+
+/* ================= IDÉES & DISTINCTIONS ================= */
+const DIST=[
+{t:"Hinterland vs foreland",p:["II","V"],tip:"Hinterland = côté terre ; foreland = côté mer. Le Havre souffre d'un arrière-pays faible.",rows:[["Arrière-pays (hinterland)","Territoire intérieur desservi par le port (rail, route, fleuves, pipelines).","arriere pays"],["Avant-pays (foreland)","Espaces maritimes et pays étrangers avec lesquels le port échange.","avant pays"]]},
+{t:"Détroit vs canal vs point d'étranglement",p:["III"],tip:"Détroit = naturel, canal = artificiel ; « chokepoint » = les deux, quand le trafic y est concentré.",rows:[["Détroit","Passage naturel étroit : Ormuz, Malacca, Bab el-Mandeb.","detroit"],["Canal","Passage artificiel : Suez, Panama.","canal"],["Point d'étranglement","Concentre le trafic sur un espace limité, donc vulnérable.","etranglement"]]},
+{t:"ZEE vs haute mer vs plateau continental",p:["III","V"],tip:"ZEE : 200 milles, ressources + navigation libre. Plateau : fonds marins/sous-sol seulement, extensible. Haute mer : 65 %, aucun État.",rows:[["ZEE","200 milles marins ; droits exclusifs sur les ressources naturelles.","zone economique exclusive"],["Plateau continental","Fonds et sous-sol, pas la colonne d'eau ; extension possible (Extraplac).","plateau continental"],["Haute mer","≈ 65 % des océans ; liberté de navigation.","haute mer"]]},
+{t:"Pavillon de complaisance / paradis fiscal / ZES-zone franche / hub",p:["II"],tip:"Quatre « niches » des passagers clandestins : navire (pavillon), capitaux (paradis fiscal), entreprises (zone franche), conteneurs (hub).",rows:[["Pavillon de complaisance","Navire immatriculé ailleurs (Panama, Libéria, îles Marshall) – 60 % du trafic.","pavillon de complaisance"],["Paradis fiscal","Fiscalité quasi nulle pour capitaux (Bermudes, Caraïbes).","paradis fiscal"],["Zone économique spéciale / zone franche","Espace aménagé : douane réduite, bénéfices rapatriables (Colón).","zone franche"],["Hub","Transbordement des conteneurs (Malte).","hub"]]},
+{t:"Maritimisation vs littoralisation vs conteneurisation",p:["intro"],tip:"Maritimisation = usage des mers ; littoralisation = peuplement des côtes ; conteneurisation = technique du transport.",rows:[["Maritimisation","Usage croissant des mers et océans.","maritimisation"],["Littoralisation","Concentration humaine et économique sur les côtes.","littoralisation"],["Conteneurisation","Boîtes standardisées, plateformes multimodales.","conteneurisation"]]},
+{t:"Pêche locale vs pêche industrielle",p:["intro"],tip:"Inégalités technologiques : petits espaces et marchés locaux vs grands espaces et export lointain.",rows:[["Pêche locale","Petits navires côtiers, marché local.","peche locale"],["Pêche industrielle","Navires hauturiers, transformation, export.","peche industrielle"]]},
+{t:"Interface vs façade maritime vs plateforme multimodale",p:["II","intro"],tip:"Interface = notion générale ; façade =ensemble de ports ; plateforme multimodale = lieu de correspondance entre modes de transport.",rows:[["Interface","Zone de contact (terre/mer).","interface"],["Façade maritime","Ports alignés sur un littoral actif.","facade maritime"],["Plateforme multimodale","Navire, train, camion, barge, pipeline.","plateforme multimodale"]]},
+{t:"Liberté des mers vs diplomatie de la canonnière",p:["III"],tip:"Les marines protègent la liberté de circuler… et peuvent aussi servir à faire pression.",rows:[["Liberté des mers","Libre navigation, surtout en haute mer (États-Unis).","liberte des mers"],["Diplomatie de la canonnière","Navires de guerre déployés pour impressionner.","canonniere"]]},
+{t:"Ormuz vs Malacca vs Suez/Bab el-Mandeb vs Panama",p:["III"],tip:"Chaque passage a sa cause de vulnérabilité : eau douce (Panama), géopolitique (Ormuz), les deux (mer Rouge).",rows:[["Panama","66 % de l'eau douce ; sécheresse.","canal"],["Ormuz","Iran/États-Unis/Israël ; − 95 % en mars 2026.","detroit"],["Malacca","Vital pour l'énergie de la Chine.","detroit"],["Bab el-Mandeb / Suez","Houthis (− 1/3) ; Ever Given (2021).","etranglement"]]},
+{t:"Piraterie vs flotte fantôme vs conflit hybride",p:["II","III"],tip:"Piraterie = attaques/vols ; flotte fantôme = navires dissimulés contournant les sanctions ; hybride = menaces combinées.",rows:[["Piraterie","Attaques et enlèvements (golfe de Guinée).","piraterie"],["Flotte fantôme","≈ 600 navires russes.","flotte fantome"],["Conflit hybride","États + groupes armés + drones + sabotage.","conflit hybride"]]},
+{t:"Chiffres pièges : 71 % / 96,5 % / 65 % / 90 %",p:["intro","III"],tip:"71 % surface ; 96,5 % eau ; 65 % haute mer ; > 90 % commerce maritime ; ≈ 90 % revendiqués par la Chine.",rows:[["71 % vs 96,5 %","Surface terrestre vs eau du globe.","surface terrestre"],["65 % / 90 %","Haute mer vs commerce maritime.","haute mer"],["30 %","Offshore; commerce en mer de Chine méridionale ; captures françaises au UK.","offshore"]]},
+{t:"France : ZEE, terres, plateau, AMP",p:["V"],tip:"7 % des ZEE mais 0,45 % des terres ; 730 000 km² de plateau ; > 30 % d'AMP mais < 1,7 % de protection forte.",rows:[["ZEE vs terres","7 % des ZEE mondiales pour 0,45 % des terres.","puissance maritime"],["Plateau étendu","730 000 km² (579 000 en 2015 ; 151 000 en 2021).","extraplac"],["AMP vs protection forte","> 30 % vs < 1,7 %.","protection integrale"]]},
+{t:"France : rangs à ne pas confondre",p:["V"],tip:"2e domaine · 4e armateur (CMA CGM) · 7e marine · 7e PIB · 43e port (Le Havre).",rows:[["2e","Domaine maritime.","puissance maritime"],["4e","CMA CGM.","cma cgm"],["7e","Marine nationale (et PIB).","snle"],["43e","Le Havre.","hinterland"]]},
+{t:"Acidification vs élévation du niveau de la mer vs surpêche",p:["IV"],tip:"Trois effets distincts : chimique (CO₂), physique (fonte + dilatation), biologique (stocks).",rows:[["Acidification","CO₂ absorbé → coraux et coquilles.","acidification"],["Élévation du niveau","Fonte des glaciers + dilatation ; 300 M de personnes.","elevation"],["Surexploitation","35 % des stocks.","surexploitation"]]},
+{t:"Militarisation vs externalisation des frontières",p:["intro"],tip:"Deux axes de la réponse de l'UE aux migrations maritimes.",rows:[["Militarisation","Frontex, SIVE, surveillance maritime.","frontex"],["Externalisation","Libye, Tunisie, Maroc ; hubs de retour.","externalisation"]]}
+];
+
+/* ================= STATS ================= */
+const QM={};QS.forEach(q=>QM[q.id]=q);
+function updateStats(){
+ const kn=CARDS.filter(c=>S.known[c.id]).length,qok=QS.filter(q=>S.q[q.id]&&S.q[q.id].ok).length,pend=QS.filter(q=>S.q[q.id]&&S.q[q.id].pending).length;
+ const g=Math.round((kn/CARDS.length+qok/QS.length)/2*100);
+ $("#sGlobal").textContent=g+" %";$("#sCards").textContent=kn+"/"+CARDS.length;$("#sQ").textContent=qok+"/"+QS.length;$("#sErrN").textContent=pend;
+ $("#barFill").style.width=g+"%";
+}
+
+/* ================= NAVIGATION ================= */
+function showTab(n){$$("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));$$(".tab").forEach(t=>t.classList.toggle("on",t.id==="tab-"+n));if(n==="flash")fBuild(false);if(n==="qcm")qRender();window.scrollTo({top:0})}
+$$("nav.tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ================= COURS ================= */
+let sub="defs",search="";
+const passPart=p=>S.pf.part==="all"||S.pf.part===p;
+const passStars=n=>S.pf.stars.includes(n);
+const passSearch=t=>!search||norm(t).includes(norm(search));
+function syncControls(){
+ $("#partSel").value=S.pf.part;$("#hideAns").checked=S.pf.hide;document.body.classList.toggle("hide",S.pf.hide);
+ $$("[data-st]").forEach(b=>b.classList.toggle("on",S.pf.stars.includes(+b.dataset.st)));
+ $$("#subTabs button").forEach(b=>b.classList.toggle("on",b.dataset.sub===sub));
+}
+function pendingByPart(){const o={};QS.forEach(q=>{const r=S.q[q.id];if(r&&r.pending)o[q.p]=(o[q.p]||0)+1});return o}
+function failsByPart(){const o={};QS.forEach(q=>{const r=S.q[q.id];if(r&&r.fails)o[q.p]=(o[q.p]||0)+r.fails});return o}
+function distScore(d){
+ const pb=pendingByPart(),fb=failsByPart();let s=0,why=[];
+ d.p.forEach(p=>{s+=(pb[p]||0)*2+(fb[p]||0)*.5});
+ const pe=d.p.reduce((a,p)=>a+(pb[p]||0),0);if(pe)why.push(pe+" erreur(s) en attente sur ce thème");
+ let nm=0;d.rows.forEach(r=>{DEFS.forEach((x,i)=>{if(norm(x[2]+" "+x[3]).includes(norm(r[2]))&&!S.known["d"+i])nm++})});
+ const un=Math.min(nm,8);s+=un*.2;if(un)why.push("notions proches non maîtrisées");
+ return{s,why}
+}
+function rankedDist(){return DIST.map(d=>{const r=distScore(d);return{d,s:r.s,why:r.why}}).sort((a,b)=>b.s-a.s)}
+function renderTeaser(){
+ const r=rankedDist().slice(0,3);
+ $("#teaser").innerHTML=sub==="dist"?"":`<div class="teaser"><b>💡 À réviser en priorité :</b> ${r.map(x=>`<button class="go" data-dist="${esc(x.d.t)}">${x.d.t}</button>`).join(" · ")}</div>`;
+}
+function renderCours(){
+ syncControls();renderTeaser();
+ const B=$("#coursBody");let h="";
+ if(sub==="defs"){
+  [3,2,1].forEach(n=>{
+   if(!passStars(n))return;
+   const l=DEFS.map((d,i)=>({d,i})).filter(o=>o.d[1]===n&&passPart(o.d[0])&&passSearch(o.d[2]+" "+o.d[3]));
+   if(!l.length)return;
+   h+=`<h3 class="gh"><span class="stars s${n}">${stars(n)}</span> Définitions <small>(${l.length})</small></h3><div class="grid">`+l.map(o=>{const id="d"+o.i,k=S.known[id];return`<article class="card"><div class="ch"><span class="stars s${n}">${stars(n)}</span><span class="ptag">${PARTS[o.d[0]]}</span><button class="mast ${k?"on":""}" data-m="${id}">${k?"✓ Maîtrisé":"Marquer maîtrisé"}</button></div><h4>${o.d[2]}</h4><p class="ans">${o.d[3]}</p></article>`}).join("")+`</div>`;
+  });
+ }else if(sub==="nums"){
+  [3,2,1].forEach(n=>{
+   if(!passStars(n))return;
+   const l=NUMS.map((d,i)=>({d,i})).filter(o=>o.d[1]===n&&passPart(o.d[0])&&passSearch(o.d.join(" ")));
+   if(!l.length)return;
+   h+=`<h3 class="gh"><span class="stars s${n}">${stars(n)}</span> Chiffres clés <small>(${l.length})</small></h3><div class="grid">`+l.map(o=>{const id="c"+o.i,k=S.known[id];return`<div class="num"><div class="ch"><span class="stars s${n}">${stars(n)}</span><span class="ptag">${PARTS[o.d[0]]}</span><button class="mast ${k?"on":""}" data-m="${id}">${k?"✓ Maîtrisé":"Marquer maîtrisé"}</button></div><div class="lbl">${o.d[2]}</div><div class="val ans">${o.d[3]}</div>${o.d[4]?`<div class="note ans">${o.d[4]}</div>`:""}</div>`}).join("")+`</div>`;
+  });
+ }else if(sub==="cours"){
+  h+=`<div class="panel" style="font-size:.88rem"><b>Charte :</b> <rs>rose = définitions</rs> · <jn>jaune = chiffres</jn> · <bl>bleu = dates / événements</bl> · <vt>vert = exemples géographiques</vt> · <vi>violet = enjeux, causes, conséquences</vi></div><div class="cours">`;
+  COURS.forEach(s=>{
+   if(!passPart(s.p))return;
+   const l=s.items.filter(it=>passStars(it[0])&&passSearch(strip(it[1])));
+   if(!l.length)return;
+   h+=`<h3 class="gh">${s.h}</h3>`+l.map(it=>`<div class="it"><span class="stars s${it[0]}">${stars(it[0])}</span><div>${it[1]}</div></div>`).join("");
+  });
+  h+=`</div>`;
+ }else if(sub==="color"){
+  h=`<div class="panel"><h3 style="margin-top:0">🎨 Code couleur de révision</h3><p>Chaque information du cours est colorée selon sa nature pour apprendre plus vite et se repérer dans les copies :</p><div class="legend">
+  <div class="lg" style="border-color:#de368e"><span class="sw" style="background:#de368e"></span><rs>Rose — Définitions et notions clés</rs><br><small>Ex : <rs>conteneurisation</rs>, <rs>ZEE</rs>, <rs>hinterland</rs>.</small></div>
+  <div class="lg" style="border-color:#f1c232"><span class="sw" style="background:#f1c232"></span><jn>Jaune — Chiffres et statistiques</jn><br><small>Ex : <jn>71 %</jn>, <jn>200 milles</jn>, <jn>10,2 M km²</jn>.</small></div>
+  <div class="lg" style="border-color:#1c1cc8"><span class="sw" style="background:#1c1cc8"></span><bl>Bleu — Dates et événements historiques</bl><br><small>Ex : <bl>1982</bl>, <bl>mars 2021</bl>, <bl>novembre 2023</bl>.</small></div>
+  <div class="lg" style="border-color:#6aa84f"><span class="sw" style="background:#6aa84f"></span><vt>Vert — Exemples géographiques</vt><br><small>Ex : <vt>Rotterdam</vt>, <vt>golfe de Guinée</vt>, <vt>Colón</vt>.</small></div>
+  <div class="lg" style="border-color:#a53ce3"><span class="sw" style="background:#a53ce3"></span><vi>Violet — Enjeux, causes et conséquences</vi><br><small>Ex : <vi>blocage de Suez → perturbation du commerce</vi>.</small></div></div>
+  <h3>⭐ Système d'étoiles</h3><p><b class="s3">★★★</b> indispensable / cœur de cours · <b class="s2">★★</b> important · <b class="s1">★</b> précision, exemple, pour aller plus loin.</p>
+  <p><b>Astuce :</b> activez « Masquer les réponses » pour vous tester : cliquez sur un élément flouté pour le révéler.</p>
+  <p style="background:#f4f9fb;padding:8px;border-radius:8px">Exemple : <rs>La ZEE</rs> s'étend jusqu'à <jn>200 milles marins</jn> depuis la <bl>convention de 1982</bl> ; <vt>la France</vt> en tire un immense domaine, <vi>source de tensions avec ses voisins</vi>.</p></div>`;
+ }else if(sub==="dist"){
+  h=`<p style="color:var(--mut)">Les groupes sont classés automatiquement selon vos erreurs QCM en attente et vos notions non maîtrisées.</p>`;
+  const rk=rankedDist().filter(x=>passPart(x.d.p[0])||x.d.p.some(passPart)).filter(x=>passSearch(x.d.t+" "+x.d.rows.map(r=>r[0]+" "+r[1]).join(" ")));
+  h+=rk.map(x=>`<article class="panel dist" id="dist-${esc(x.d.t)}"><h4>${x.d.t} ${x.why.length?`<span class="prio">À renforcer : ${x.why.join(" · ")}</span>`:""}</h4><small class="ptag">${x.d.p.map(p=>PARTS[p]).join(" / ")}</small><table>${x.d.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} <button class="go" data-goDef="${esc(r[2])}">→ revoir</button></td></tr>`).join("")}</table><div class="tip">💡 ${x.d.tip}</div></article>`).join("")||`<div class="empty">Aucun résultat.</div>`;
+ }
+ B.innerHTML=h||`<div class="empty">Aucun élément ne correspond aux filtres.</div>`;
+}
+function goTo(s,q,part){showTab("cours");sub=s;search=q||"";S.pf.part=part||"all";S.pf.stars=[1,2,3];$("#search").value=search;save();renderCours();window.scrollTo({top:$("#tab-cours").offsetTop,behavior:"smooth"})}
+$("#subTabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;sub=b.dataset.sub;renderCours()};
+$("#partSel").onchange=e=>{S.pf.part=e.target.value;save();renderCours()};
+$$("[data-st]").forEach(b=>b.onclick=()=>{const n=+b.dataset.st,i=S.pf.stars.indexOf(n);if(i>-1){if(S.pf.stars.length>1)S.pf.stars.splice(i,1)}else S.pf.stars.push(n);save();renderCours()});
+$("#search").oninput=e=>{search=e.target.value;renderCours()};
+$("#hideAns").onchange=e=>{S.pf.hide=e.target.checked;save();renderCours()};
+$("#tab-cours").addEventListener("click",e=>{
+ const m=e.target.closest("[data-m]");
+ if(m){const id=m.dataset.m;if(S.known[id])delete S.known[id];else{S.known[id]=1;delete S.review[id]}save();updateStats();renderCours();return}
+ const g=e.target.closest("[data-goDef]");if(g){goTo("defs",g.dataset.godef||g.getAttribute("data-goDef"));return}
+ const d=e.target.closest("[data-dist]");if(d){sub="dist";search=d.dataset.dist;$("#search").value=search;renderCours();return}
+ const a=e.target.closest(".ans,rs,jn,bl,vt,vi");if(a&&document.body.classList.contains("hide")&&a.closest("#coursBody")){a.classList.toggle("rev")}
+});
+
+/* ================= QCM ================= */
+let Q=null;
+function setMode(m){S.pf.qmode=m;save();$$("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));if(Q&&!Q.answered&&Q.cur)qRender()}
+$("#modeSeg").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)};
+$("#qPart").onchange=e=>{S.pf.qpart=e.target.value;save()};
+$("#qStart").onclick=()=>startQuiz();
+$("#sErr").onclick=()=>{showTab("qcm");$("#qErr").checked=true;startQuiz()};
+function startQuiz(){
+ let l=QS.filter(q=>S.pf.qpart==="all"||q.p===S.pf.qpart);
+ if($("#qErr").checked)l=l.filter(q=>S.q[q.id]&&S.q[q.id].pending);
+ if(!l.length){Q=null;$("#qBox").innerHTML=`<div class="empty">🎉 Aucune question ne correspond (aucune erreur en attente pour ce filtre).</div>`;return}
+ Q={queue:shuffle(l.map(q=>q.id)),total:l.length,done:0,first:{},fails:{},answered:false,cur:null};
+ qRender();
+}
+function qProg(){return`<div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;color:var(--mut)"><span>Validées : <b>${Q.done}/${Q.total}</b></span><span>Dans la file : <b>${Q.queue.length}</b></span><span>Erreurs du tour : <b class="again">${Object.values(Q.fails).filter(v=>v>0).length}</b></span></div><div class="pbar"><i style="width:${Math.round(Q.done/Q.total*100)}%"></i></div>`}
+function qProgress(){const p=$("#qProg");if(p)p.innerHTML=qProg()}
+function qRender(){
+ const box=$("#qBox");$$("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===S.pf.qmode));$("#qPart").value=S.pf.qpart;
+ if(!Q){box.innerHTML=`<div class="empty">Choisis ton mode et ta partie, puis lance le quiz ▶<br><small>Les erreurs seront automatiquement réinjectées plus loin dans la file jusqu'à être réussies.</small></div>`;return}
+ if(!Q.queue.length){qFinish();return}
+ const q=QM[Q.queue[0]];Q.cur=q;Q.answered=false;
+ let h=`<div id="qProg">${qProg()}</div><span class="ptag">${PFULL[q.p].split(".")[0]==="V"?"V. France":PARTS[q.p]}</span> ${Q.fails[q.id]?`<span class="prio">Question à re-tester</span>`:""}<div class="qq">${q.q}</div>`;
+ if(S.pf.qmode==="choice"){
+  Q.opts=shuffle([{t:q.a,ok:true},...q.w.map(w=>({t:w[0],ok:false,why:w[1]}))]);
+  h+=Q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o.t}</button>`).join("");
+ }else{
+  h+=`<textarea id="wIn" placeholder="Écris ta réponse…"></textarea><div class="row"><button class="btn pri" id="wOk">Valider</button><small style="color:var(--mut)">Ctrl+Entrée pour valider</small></div>`;
+ }
+ h+=`<div id="qFb"></div>`;box.innerHTML=h;
+ if(S.pf.qmode==="write"){const t=$("#wIn");t.focus();$("#wOk").onclick=()=>{if(!t.value.trim()){t.focus();return}answerW(t.value)};t.onkeydown=e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("#wOk").click()}}
+}
+function resolve(correct){
+ const q=Q.cur,id=q.id,r=S.q[id]||(S.q[id]={ok:false,pending:false,tries:0,fails:0});
+ r.tries++;const ft=!(id in Q.first);if(ft)Q.first[id]=correct;
+ Q.queue.shift();
+ if(correct){r.ok=true;r.pending=false;Q.done++}else{r.ok=false;r.pending=true;r.fails++;Q.fails[id]=(Q.fails[id]||0)+1;reinsert(id)}
+ Q.last={id,ft,correct};Q.answered=true;save();updateStats();qProgress();
+}
+function reinsert(id){const pos=Math.min(Q.queue.length,3+Math.floor(Math.random()*3));Q.queue.splice(pos,0,id)}
+function override(c){
+ const L=Q.last;if(!L||L.correct===c)return;const id=L.id,r=S.q[id];
+ if(c){const k=Q.queue.indexOf(id);if(k>-1)Q.queue.splice(k,1);r.ok=true;r.pending=false;r.fails=Math.max(0,r.fails-1);Q.done++;if(L.ft)Q.first[id]=true;Q.fails[id]=Math.max(0,(Q.fails[id]||1)-1)}
+ else{r.ok=false;r.pending=true;r.fails++;Q.done--;if(L.ft)Q.first[id]=false;Q.fails[id]=(Q.fails[id]||0)+1;reinsert(id)}
+ L.correct=c;save();updateStats();qProgress();fbW(Q.cur,Q.lastIn,c);
+}
+const nextBtn=()=>`<div class="row"><button class="btn pri" id="qNext">${Q.queue.length?"Question suivante →":"Voir le bilan →"}</button></div>`;
+function bindNext(){const b=$("#qNext");if(b)b.onclick=()=>{Q.answered=false;if(Q.queue.length)qRender();else qFinish()}}
+$("#qBox").addEventListener("click",e=>{
+ const o=e.target.closest(".opt");if(!o||!Q||Q.answered||S.pf.qmode!=="choice")return;
+ const i=+o.dataset.i,ch=Q.opts[i],q=Q.cur;
+ $$(".opt").forEach((b,j)=>{b.disabled=true;if(Q.opts[j].ok)b.classList.add("right");else if(j===i)b.classList.add("wrong")});
+ resolve(ch.ok);
+ let f;
+ if(ch.ok){f=`<div class="fb ok"><h4>✅ Bonne réponse !</h4><div class="rap"><b>Rappel du cours :</b> ${q.r}</div><div class="why"><b>Pourquoi les autres propositions étaient fausses :</b><ul>${q.w.map(w=>`<li><b>${w[0]}</b> — ${w[1]}</li>`).join("")}</ul></div></div>`}
+ else{f=`<div class="fb ko"><h4>❌ Mauvaise réponse</h4><div class="why"><b>Pourquoi « ${ch.t} » est incorrect :</b> ${ch.why}</div><div class="why"><b>Il fallait choisir :</b> ${q.a}</div><div class="rap"><b>Rappel du cours :</b> ${q.r}</div><div class="again">↻ Cette question sera automatiquement reposée un peu plus loin.</div></div>`}
+ $("#qFb").innerHTML=f+nextBtn();bindNext();
+});
+function answerW(txt){
+ const q=Q.cur,ni=norm(txt),c=q.k.some(k=>Array.isArray(k)?k.every(x=>hit(ni,x)):hit(ni,k));
+ Q.lastIn=txt;$("#wIn").disabled=true;$("#wOk").disabled=true;resolve(c);fbW(q,txt,c);
+}
+function fbW(q,txt,c){
+ let f=c?`<div class="fb ok"><h4>✅ Réponse validée</h4><div class="why"><b>Ta réponse :</b> ${esc(txt)}</div><div class="why"><b>Réponse attendue :</b> ${q.a}</div><div class="rap"><b>Rappel du cours :</b> ${q.r}</div><div class="row"><button class="btn ghost" id="ovKo">Finalement, je m'étais trompé(e)</button></div></div>`
+ :`<div class="fb ko"><h4>❌ Réponse non reconnue</h4><div class="why"><b>Ta réponse :</b> ${esc(txt)}</div><div class="why"><b>Réponse attendue :</b> ${q.a}</div><div class="why"><b>Pièges fréquents :</b><ul>${q.w.map(w=>`<li>Répondre « ${w[0]} » ? ${w[1]}</li>`).join("")}</ul></div><div class="rap"><b>Rappel du cours :</b> ${q.r}</div><div class="again">↻ Cette question sera automatiquement reposée plus loin.</div><div class="row"><button class="btn ghost" id="ovOk">J'avais en fait la bonne réponse (formulation différente)</button></div></div>`;
+ $("#qFb").innerHTML=f+nextBtn();bindNext();
+ const a=$("#ovOk"),b=$("#ovKo");if(a)a.onclick=()=>override(true);if(b)b.onclick=()=>override(false);
+}
+function qFinish(){
+ const ids=Object.keys(Q.first),good=ids.filter(i=>Q.first[i]).length,bad=ids.filter(i=>!Q.first[i]),pct=Math.round(good/Q.total*100);
+ const byP={};bad.forEach(i=>{const p=QM[i].p;byP[p]=(byP[p]||0)+1});
+ const pr=Object.entries(byP).sort((a,b)=>b[1]-a[1]);
+ const rk=rankedDist().slice(0,3);
+ let h=`<div style="text-align:center"><div class="scorebig">${good}/${Q.total}</div><div>Réussies du premier coup : <b>${pct} %</b> — toutes les erreurs ont ensuite été corrigées par réinjection.</div><div class="pbar"><i style="width:${pct}%"></i></div></div>`;
+ h+=bad.length?`<h3>📌 Points à revoir</h3>`+bad.map(i=>{const q=QM[i];return`<div class="it"><span class="ptag">${PARTS[q.p]}</span><div><b>${q.q}</b><br>→ ${q.a}<br><small>${q.r}</small></div></div>`}).join(""):`<div class="fb ok"><h4>🌊 Sans faute de premier coup !</h4></div>`;
+ if(pr.length)h+=`<h3>🎯 Suggestions ciblées</h3><div class="row">`+pr.map(([p,n])=>`<button class="btn" data-gp="${p}">Revoir ${PARTS[p]} (${n} erreur${n>1?"s":""})</button>`).join("")+`</div>`;
+ h+=`<div class="row"><span class="lab">Distinctions à retravailler :</span>${rk.map(x=>`<button class="go" data-gd="${esc(x.d.t)}">${x.d.t}</button>`).join(" · ")}</div>`;
+ h+=`<div class="row"><button class="btn pri" id="qAgain">↻ Rejouer</button><button class="btn" id="qRedo">Refaire les erreurs en attente</button></div>`;
+ $("#qBox").innerHTML=h;Q=null;
+ $("#qAgain").onclick=()=>{$("#qErr").checked=false;startQuiz()};$("#qRedo").onclick=()=>{$("#qErr").checked=true;startQuiz()};
+ $$("[data-gp]").forEach(b=>b.onclick=()=>goTo("defs","",b.dataset.gp));
+ $$("[data-gd]").forEach(b=>b.onclick=()=>{showTab("cours");sub="dist";search=b.dataset.gd;S.pf.part="all";$("#search").value=search;renderCours()});
+}
+
+/* ================= FLASHCARDS ================= */
+let F={order:[],i:0,flip:false,shuf:false,pending:false};
+function fBuild(keep){
+ const t=$("#fType").value,p=$("#fPart").value,s=$("#fStatus").value,st=+$("#fStars").value;
+ const l=CARDS.filter(c=>(t==="all"||c.type===t)&&(p==="all"||c.part===p)&&c.stars>=st&&(s==="all"||(s==="todo"&&!S.known[c.id])||(s==="review"&&S.review[c.id])||(s==="new"&&!S.known[c.id]&&!S.review[c.id])));
+ if(!keep||!F.order.length||F.pending){F.order=(F.shuf?shuffle(l):l).map(c=>c.id);F.i=0;F.pending=false}
+ F.flip=false;fRender();
+}
+const CM={};CARDS.forEach(c=>CM[c.id]=c);
+const TYPES={def:"Définition",chiffre:"Chiffre clé",exemple:"Exemple géographique",date:"Date / événement",enjeu:"Enjeu / notion"};
+function fRender(){
+ const B=$("#fBox"),n=F.order.length,kn=CARDS.filter(c=>S.known[c.id]).length,rv=CARDS.filter(c=>S.review[c.id]).length;
+ const head=`<div class="panel" style="font-size:.9rem;display:flex;gap:14px;flex-wrap:wrap"><span>Deck : <b>${n}</b> carte(s)</span><span>Maîtrisées : <b>${kn}/${CARDS.length}</b></span><span>À revoir : <b class="again">${rv}</b></span></div>`;
+ if(!n){B.innerHTML=head+`<div class="empty">Aucune carte pour ce filtre.</div>`;return}
+ if(F.i>=n){B.innerHTML=head+`<div class="panel empty"><h3>🏁 Deck terminé !</h3><p>Tu as parcouru les ${n} cartes. Les cartes « À revoir » t'attendent dans le filtre Statut.</p><button class="btn pri" id="fAgain">Recommencer le deck</button></div>`;$("#fAgain").onclick=()=>{F.i=0;F.flip=false;fRender()};return}
+ const c=CM[F.order[F.i]],k=S.known[c.id],r=S.review[c.id];
+ B.innerHTML=head+`<div style="text-align:center;font-weight:700;margin:4px 0">Carte ${F.i+1} / ${n} <div class="pbar"><i style="width:${Math.round(F.i/n*100)}%"></i></div></div>
+ <div class="fwrap"><div class="fcard ${F.flip?"flip":""}" id="fc"><div class="face front"><div class="tt">${TYPES[c.type]} · ${PARTS[c.part]} · <span class="stars s${c.stars}">${stars(c.stars)}</span> ${k?'<span class="badge k">Maîtrisée</span>':""}${r?'<span class="badge r">À revoir</span>':""}</div><div class="tx">${c.front}</div><small style="color:var(--mut);margin-top:12px">Clique pour retourner (Espace)</small></div><div class="face back"><div class="tt">Réponse</div><div class="tx">${c.back}</div></div></div></div>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="fPrev">← Préc.</button><button class="btn" id="fFlip">Retourner</button><button class="btn ghost" id="fNext">Suiv. →</button></div>
+ <div class="row" style="justify-content:center"><button class="btn bad" id="fRev">↻ À revoir</button><button class="btn good" id="fKnow">✓ Je sais</button></div>`;
+ $("#fc").onclick=fFlip;$("#fFlip").onclick=fFlip;
+ $("#fPrev").onclick=()=>{if(F.i>0){F.i--;F.flip=false;fRender()}};$("#fNext").onclick=()=>fMove();
+ $("#fKnow").onclick=()=>{S.known[c.id]=1;delete S.review[c.id];save();updateStats();fMove()};
+ $("#fRev").onclick=()=>{S.review[c.id]=1;delete S.known[c.id];save();updateStats();fMove()};
+}
+function fFlip(){F.flip=!F.flip;const c=$("#fc");if(c)c.classList.toggle("flip",F.flip)}
+function fMove(){F.i++;F.flip=false;fRender()}
+["fType","fPart","fStatus","fStars"].forEach(i=>$("#"+i).onchange=()=>{F.pending=true;fBuild(false)});
+$("#fShuf").onclick=()=>{F.shuf=true;F.pending=true;fBuild(false)};
+$("#fReset").onclick=()=>{if(confirm("Réinitialiser le statut de toutes les cartes (maîtrisées / à revoir) ?")){S.known={};S.review={};save();updateStats();F.pending=true;fBuild(false)}};
+document.addEventListener("keydown",e=>{
+ if(!$("#tab-flash").classList.contains("on")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.code==="Space"){e.preventDefault();fFlip()}else if(e.key==="ArrowRight")fMove();else if(e.key==="ArrowLeft"&&F.i>0){F.i--;F.flip=false;fRender()}
+});
+$("#resetAll").onclick=()=>{if(confirm("Effacer TOUTE la progression (cartes, QCM, préférences) ?")){S=dflt();save();Q=null;updateStats();renderCours();qRender();F.pending=true;fBuild(false)}};
+
+/* ================= INIT ================= */
+updateStats();renderCours();qRender();
+</script>
+</body>
+</html>
