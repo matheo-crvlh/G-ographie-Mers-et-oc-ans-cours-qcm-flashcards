@@ -202,7 +202,15 @@ footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px 10px 40px
  <div id="fBox"></div>
 </section>
 </main>
-<footer>Révisions basées exclusivement sur les documents du cours (Mme Albecker, notes de classe et cours complet V3). Progression sauvegardée dans ce navigateur. <br><button class="go" id="resetAll">Tout réinitialiser</button></footer>
+<footer>Révisions basées exclusivement sur les documents du cours (Mme Albecker, notes de classe et cours complet V3).
+ <div class="row" style="justify-content:center;margin-top:10px">
+  <button class="btn" id="exportProgress">⬇️ Exporter ma progression</button>
+  <button class="btn" id="importProgress">⬆️ Importer une sauvegarde</button>
+  <input type="file" id="progressFile" accept=".json,application/json" hidden>
+ </div>
+ <small id="saveStatus" role="status" aria-live="polite">Progression sauvegardée automatiquement dans ce navigateur. Pour la retrouver sur un autre navigateur ou appareil, exporte puis importe une sauvegarde.</small>
+ <br><button class="go" id="resetAll">Tout réinitialiser</button>
+</footer>
 
 <script>
 "use strict";
@@ -220,8 +228,22 @@ function hit(inp,kw){const k=norm(kw);if(!k)return false;return new RegExp("(?<!
 /* ================= ÉTAT ================= */
 const KEY="mersOceansRevision_v1";
 const dflt=()=>({known:{},review:{},q:{},pf:{part:"all",stars:[1,2,3],hide:false,qmode:"choice",qpart:"all"}});
-let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object"){const d=dflt();return{known:s.known||{},review:s.review||{},q:s.q||{},pf:Object.assign(d.pf,s.pf||{})}}}catch(e){}return dflt()})();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isRecord=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+const normalizeState=s=>{
+ const d=dflt(),p=isRecord(s.pf)?s.pf:{},stars=Array.isArray(p.stars)?p.stars.filter(n=>[1,2,3].includes(n)):[];
+ return{
+  known:isRecord(s.known)?s.known:{},review:isRecord(s.review)?s.review:{},q:isRecord(s.q)?s.q:{},
+  pf:{
+   part:["all","intro","II","III","IV","V"].includes(p.part)?p.part:d.pf.part,
+   stars:stars.length?stars:d.pf.stars,
+   hide:typeof p.hide==="boolean"?p.hide:d.pf.hide,
+   qmode:["choice","write"].includes(p.qmode)?p.qmode:d.pf.qmode,
+   qpart:["all","intro","II","III","IV","V"].includes(p.qpart)?p.qpart:d.pf.qpart
+  }
+ }
+};
+let S=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==="object")return normalizeState(s)}catch(e){}return dflt()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));$("#saveStatus").textContent="Progression sauvegardée automatiquement dans ce navigateur. Pour la retrouver sur un autre navigateur ou appareil, exporte puis importe une sauvegarde."}catch(e){console.error("Impossible de sauvegarder la progression dans ce navigateur.",e);$("#saveStatus").textContent="⚠️ Sauvegarde automatique indisponible. Exporte ta progression pour ne pas la perdre."}};
 
 /* ================= DONNÉES : DÉFINITIONS [partie, étoiles, terme, définition] ================= */
 const DEFS=[
@@ -816,6 +838,25 @@ function fMove(){F.i++;F.flip=false;fRender()}
 ["fType","fPart","fStatus","fStars"].forEach(i=>$("#"+i).onchange=()=>{F.pending=true;fBuild(false)});
 $("#fShuf").onclick=()=>{F.shuf=true;F.pending=true;fBuild(false)};
 $("#fReset").onclick=()=>{if(confirm("Réinitialiser le statut de toutes les cartes (maîtrisées / à revoir) ?")){S.known={};S.review={};save();updateStats();F.pending=true;fBuild(false)}};
+$("#exportProgress").onclick=()=>{
+ const data={app:"mersOceansRevision",version:1,exportedAt:new Date().toISOString(),progress:S};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="progression-mers-et-oceans.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("#importProgress").onclick=()=>$("#progressFile").click();
+$("#progressFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!isRecord(data)||data.app!=="mersOceansRevision"||data.version!==1||!isRecord(data.progress)||!["known","review","q","pf"].every(k=>isRecord(data.progress[k])))throw new Error("Format de sauvegarde non reconnu.");
+  if(!confirm("Importer cette sauvegarde remplacera la progression actuelle dans ce navigateur. Continuer ?"))return;
+  S=normalizeState(data.progress);save();Q=null;updateStats();renderCours();qRender();F.pending=true;fBuild(false);
+ }catch(err){
+  console.error("Impossible d'importer cette sauvegarde.",err);
+  $("#saveStatus").textContent="⚠️ Import impossible : fichier invalide ou illisible. Ta progression actuelle n'a pas été modifiée.";
+ }finally{e.target.value=""}
+};
 document.addEventListener("keydown",e=>{
  if(!$("#tab-flash").classList.contains("on")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
  if(e.code==="Space"){e.preventDefault();fFlip()}else if(e.key==="ArrowRight")fMove();else if(e.key==="ArrowLeft"&&F.i>0){F.i--;F.flip=false;fRender()}
